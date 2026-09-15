@@ -42,6 +42,7 @@
 - [Ecosystem Listings](ecosystem-listings)
 - [Ecosystem Roadmap](ecosystem-roadmap)
 - [Event Runtime Plan](event-runtime-plan)
+- [Hub Expansion Plan](hub-expansion-plan)
 - [Plans](Plans)
 - [Interop Foldins Plan](interop-foldins-plan)
 - [Interpreter Spine Plan](interpreter-spine-plan)
