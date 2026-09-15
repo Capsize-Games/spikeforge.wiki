@@ -8,16 +8,16 @@ workflow is unchanged.
 
 ### Reproducibility manifest and config hash
 
-[`spikeforge/tracking/`](../spikeforge/tracking/__init__.py:1) records
+[`spikeforge/tracking/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/__init__.py#L1) records
 what a run needs to be recreated and compared. A
-[`ReproducibilityManifest`](../spikeforge/tracking/manifest.py:35) captures
+[`ReproducibilityManifest`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35) captures
 the dataset, topology and params, encode config, hyperparameters, the resolved
 `TopologySpec`, the library versions, the seed, and the metric history.
-[`config_hash()`](../spikeforge/tracking/config_hash.py:19) hashes the
+[`config_hash()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/config_hash.py#L19) hashes the
 reproducibility-relevant config as canonical JSON (sorted keys, tight
 separators), so two runs with identical settings compare equal regardless of
 when they ran or what their histories show, and
-[`set_seed()`](../spikeforge/tracking/seed.py:31) seeds Python, PyTorch, and
+[`set_seed()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/seed.py#L31) seeds Python, PyTorch, and
 every CUDA device.
 
 Reproducibility is stated honestly in the manifest's `reproducible` block; it
@@ -34,11 +34,11 @@ alone so seeding never slows the default training path.
 
 The file-based `MODEL_DIR` registry stays the source of truth, but two
 read-only helpers make it searchable and comparable.
-[`search_models(...)`](../spikeforge/network/model_search.py:87) filters
+[`search_models(...)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_search.py#L87) filters
 checkpoint summaries by dataset, topology, coding, device, minimum accuracy,
 and a case-insensitive name substring; each result carries the newest non-null
 test accuracy and the stored manifest (or `null` for a legacy checkpoint).
-[`checkpoint_diff(...)`](../spikeforge/network/model_diff.py:102) classifies
+[`checkpoint_diff(...)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_diff.py#L102) classifies
 every metadata key as `added`, `removed`, `changed`, or `same` and compares the
 two manifests' config hashes. `list_models` and its payload shape are
 untouched, so existing callers are unaffected.
@@ -57,7 +57,7 @@ two names emits the existing `error` message.
 
 ### Training scale-ups (opt-in, default-off)
 
-[`ScaleUpMixin`](../spikeforge/training/scaleup_mixin.py:29) adds four
+[`ScaleUpMixin`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/scaleup_mixin.py#L29) adds four
 additive options to `TrainConfig`. Every default reproduces the previous
 behaviour exactly:
 
@@ -69,18 +69,18 @@ behaviour exactly:
 | `multi_gpu` | `False` | `DataParallel` fan-out when more than one CUDA device is visible |
 
 AMP numerics are close to, but not bit-identical to, fp32.
-[`MultiDeviceManager`](../spikeforge/training/multi_device.py:26) reports an
+[`MultiDeviceManager`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/multi_device.py#L26) reports an
 honest status (`disabled`, `unavailable: ...`, or `active: N cuda devices`)
 instead of failing, and both gradient policies live in the one shared temporal
-loop via [`GradPolicy`](../spikeforge/simulator/grad_policy.py:44), so the
+loop via [`GradPolicy`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/grad_policy.py#L44), so the
 forward values are untouched when either is off.
 
 ### Performance suite: store, suite, and compare
 
 Runs can be recorded and regressions caught over time. A
-[`BenchmarkStore`](../spikeforge/benchmark/store.py:40) keeps one JSON record
+[`BenchmarkStore`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/store.py#L40) keeps one JSON record
 per run under `SPIKEFORGE_BENCHMARK_DIR` (default `<DATA_DIR>/benchmarks`), and
-[`run_suite(...)`](../spikeforge/benchmark/suite.py:55) benchmarks a set of
+[`run_suite(...)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/suite.py#L55) benchmarks a set of
 topologies, attaches the library versions plus a timestamp, and saves the
 record:
 
@@ -100,7 +100,7 @@ python -m spikeforge.benchmark --compare <run-id> --threshold 0.1 \
 python -m spikeforge.benchmark --compare <baseline-id> --against <run-id>
 ```
 
-[`compare_runs(...)`](../spikeforge/benchmark/compare.py:123) matches records
+[`compare_runs(...)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123) matches records
 on `(topology, mode)` and reports the relative change in `ms/step`, `steps/s`,
 and peak memory, flagging a regression when a metric moves the wrong way past
 the threshold (`--fail-on-regression` turns that into a non-zero exit, so the
@@ -109,7 +109,7 @@ label**; `--list` prints the ids. The contract is JSON-able end to end.
 
 ### Observability: opt-in logs and metrics
 
-[`spikeforge/observability/`](../spikeforge/observability/__init__.py:1)
+[`spikeforge/observability/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/__init__.py#L1)
 adds two opt-in surfaces, neither enabled unless asked:
 
 - **Structured logging.** `configure_logging()` attaches one handler to the
@@ -120,7 +120,7 @@ adds two opt-in surfaces, neither enabled unless asked:
   variable set the default human-readable behaviour is untouched, and no entry
   point calls `configure_logging()` for you.
 - **Metrics snapshot.** `spikeforge.observability.metrics` is a
-  process-wide [`MetricsRegistry`](../spikeforge/observability/registry.py:27)
+  process-wide [`MetricsRegistry`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L27)
   of counters, gauges, and timers. The training loop records `train.steps`,
   `train.encode_seconds`, `train.forward_seconds`, and
   `train.backward_seconds`; the validation path records `validation.runs`,
@@ -146,7 +146,7 @@ a stable name:
 
 ### Docker CPU/GPU profiles
 
-Two opt-in Compose [profiles](../docker-compose.yml) (`cpu`, `gpu`) select
+Two opt-in Compose [profiles](https://github.com/Capsize-Games/spikeforge/blob/main/docker-compose.yml) (`cpu`, `gpu`) select
 explicit CPU-only / CUDA builds of the same service without changing the
 default `docker compose up --build` (CUDA image, dashboard on port 8877, host
 GPU reserved). Only one profile can own port 8877 at a time; see the

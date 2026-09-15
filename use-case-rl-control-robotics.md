@@ -75,7 +75,7 @@ per-step body through the stateful runtime.
   Gymnasium-style `reset()/step(action)` duck-typed interface) plus a deterministic
   synthetic environment for CI. The env adapter is the shim between the
   environment's `step` and the spike encode contract (paralleling
-  [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Contract:** the observation normalization and encode choice are frozen in
   `preprocessing.json` in the bundle so a deployed controller encodes identically
   to training (W2).
@@ -83,32 +83,32 @@ per-step body through the stateful runtime.
 ### 3.2 Encoding
 - **Primary coding:** `rate` over a short observation window (robust for control)
   with `delta` as the streaming alternative and `latency` when spike timing
-  matters; frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1).
+  matters; frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1).
 - **Input shape:** `[T, B, D]` (or `[T, B, L, D]` when a short history is used),
   matching the sequence/recurrent presets.
 
 ### 3.3 Model
 - **Topology:** `recurrent_net` for the recurrent policy; the topology
-  [`builder.py`](spikeforge/topology/builder.py:1) to compose a compact
+  [`builder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/builder.py#L1) to compose a compact
   actor/critic trunk. Declared once as a
-  [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Heads:** policy/action head (discrete or continuous) plus an optional value
   head; both reuse the same spiking trunk.
 - **Training:** a **rollout harness** driving the env adapter with the existing
   per-step simulator body, plus a policy-gradient/surrogate-gradient objective on
-  [`TrainingEngine`](spikeforge/training/training_engine.py:1) primitives;
+  [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1) primitives;
   checkpointing via
-  [`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75).
+  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75).
 - **Cross-sim export:** NIR envelope from
-  [`serialization.py`](spikeforge/nir_bridge/serialization.py:52) for
+  [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52) for
   cross-simulator checks; refusal stays typed (`UnsupportedStageError`).
 
 ### 3.4 Evaluation
 - Episode return mean ± spread over ≥ 5 seeds vs a dense baseline; samples-to-
   threshold; per-step cost.
 - Parity: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); manifest per run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); manifest per run
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -118,48 +118,48 @@ per-step body through the stateful runtime.
 - `model.spkf` with `manifest.json` (spec, versions, expected return, action
   space), `weights.pt`, `encode_config.json`, `preprocessing.json` (observation
   normalization), `graph.nir.json`, checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()` (episode start), `.step(obs) ->
   action`, `.run_stream(observations)`; recurrent state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1) — `reset()` maps exactly to an
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1) — `reset()` maps exactly to an
   environment reset.
 - Shares the per-step body with the closed loop so training and deployment cannot
-  diverge ([`step.py`](spikeforge/serving/step.py:1)).
+  diverge ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict` (per-observation action), `POST
   /v1/reset` (episode boundary), `GET|WS /v1/stream`, `GET /health`,
   `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Per-episode session ids; bounded batching; concurrency cap; auth; timeouts tied
   to the control-loop budget.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive `predict`/`reset` for a controller
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` replays a
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` replays a
   recorded trajectory as a regression fixture
-  ([`replay.py`](spikeforge_io/replay.py:1)).
+  ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   per-step latency histogram, return/episode metrics, spike sparsity, action
   saturation.
 - Serving benchmark p50/p99 + throughput, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
-- Pruning ([`pruning.py`](spikeforge/compression/pruning.py:1)) plus weight-only
-  quantization ([`quantize.py`](spikeforge_targets/quantize.py:103)) to shrink the
+- Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) plus weight-only
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)) to shrink the
   controller; return drift from
-  [`PruningReport`](spikeforge/compression/pruning.py:48) is recorded, and a
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) is recorded, and a
   regression beyond tolerance refuses the artifact.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the recurrent policy on `reference`, `norse`, and `lava_loihi2`
-  with a parity report ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1));
+  with a parity report ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1));
   `estimate: true`, `available: false` with a reason when an SDK is absent.
 
 ---
@@ -184,7 +184,7 @@ chip-less control story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1 (released `spikeforge/serving/` stateful runtime + bundle);
-PT-W2 (frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3
+PT-W2 (frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3
 `spikeforge-serve`; PT-W6 observability/benchmarks; PT-W7 I/O adapters. Tracked by
 umbrella issue #12; reference implementation UC-1 (released in spikeforge 0.3.0).
 

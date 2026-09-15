@@ -25,27 +25,27 @@ timing. Every `EnergyReport` carries an explicit `estimate: true` field and a
 
 | Capability | Current reality | Anchor |
 |---|---|---|
-| Execution loop | One dense temporal loop | [`execution.py`](spikeforge/simulator/execution.py:122) |
-| Runner entry | `run(...)` with modes | [`runner.py`](spikeforge/simulator/runner.py:22) |
-| Trajectory capture | `S[t]`/`U[t]`/`I[t]` | [`trajectory.py`](spikeforge/simulator/trajectory.py:9) |
-| Stage step | Stateless per-step `(input, state)` | [`stage_module.py`](spikeforge/topology/stage_module.py) |
-| Benchmark harness | Time/memory only | [`harness.py`](spikeforge/benchmark/harness.py:1) |
+| Execution loop | One dense temporal loop | [`execution.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/execution.py#L122) |
+| Runner entry | `run(...)` with modes | [`runner.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/runner.py#L22) |
+| Trajectory capture | `S[t]`/`U[t]`/`I[t]` | [`trajectory.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/trajectory.py#L9) |
+| Stage step | Stateless per-step `(input, state)` | [`stage_module.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/stage_module.py) |
+| Benchmark harness | Time/memory only | [`harness.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/harness.py#L1) |
 | Op counting | None | n/a |
 | Energy model | None | n/a |
-| Target cost data | Constraints only (dtype, quantization) | [`target_spec.py`](spikeforge_targets/target_spec.py:28) |
-| Sparse input | Input is already binary spikes | [`input_shape.py`](spikeforge/simulator/input_shape.py) |
+| Target cost data | Constraints only (dtype, quantization) | [`target_spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/target_spec.py#L28) |
+| Sparse input | Input is already binary spikes | [`input_shape.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/input_shape.py) |
 
 ### 1.1 Invariants that must not break
 
-- The dense path ([`execute`](spikeforge/simulator/execution.py:122),
-  [`run`](spikeforge/simulator/runner.py:22)) is the default and is
+- The dense path ([`execute`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/execution.py#L122),
+  [`run`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/runner.py#L22)) is the default and is
   unchanged; existing trajectories and tests stay byte-identical.
 - The sparse path returns a `Trajectory` with the same shape contract, so it is
   a drop-in for readout comparison.
 - `ExecutionMode.PRODUCTION`/`EDUCATIONAL` semantics are unchanged
-  ([`execution_mode.py`](spikeforge/runtime/execution_mode.py:12)).
+  ([`execution_mode.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/runtime/execution_mode.py#L12)).
 - Existing benchmark payload keys stay additive
-  ([`server_message.py`](server/schemas/server_message.py:11)).
+  ([`server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L11)).
 - `reference` target remains available; energy cost tables are declared, so an
   absent target still yields an estimate with a note.
 
@@ -57,7 +57,7 @@ timing. Every `EnergyReport` carries an explicit `estimate: true` field and a
 
 The simulator already treats each stage as a pure `(input, state) -> (output,
 state)` function driven by binary spike frames
-([`execution.py`](spikeforge/simulator/execution.py:82)). Dense execution
+([`execution.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/execution.py#L82)). Dense execution
 multiplies full spike tensors by weight matrices, paying for zeros. The sparse
 path instead propagates **events**: for each step, only indices where
 `spike == 1` contribute, and synaptic operations are applied to those indices
@@ -171,11 +171,11 @@ timing, in which case `measured` fields are added and the note changes.
 
 ### 4.1 Benchmark harness
 
-[`benchmark/harness.py`](spikeforge/benchmark/harness.py:1) gains an opt-in
+[`benchmark/harness.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/harness.py#L1) gains an opt-in
 `--energy` path that runs the sparse runner and attaches an `energy` block to
 each topology/mode record. Because the harness already reports unavailable
 metrics as `null`, an unavailable cost table is `null` with a note, consistent
-with [`harness.py`](spikeforge/benchmark/harness.py:1).
+with [`harness.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/harness.py#L1).
 
 ### 4.2 WebSocket
 
@@ -183,12 +183,12 @@ with [`harness.py`](spikeforge/benchmark/harness.py:1).
 |---|---|---|---|
 | `energy_report` | `{train, name: target, sparse?}` | `energy_report` | `EnergyReport` + optional dense/sparse comparison |
 
-Routed via [`protocol_handlers.py`](server/protocol_handlers.py:19) to a new
+Routed via [`protocol_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/protocol_handlers.py#L19) to a new
 `server/energy_handlers.py` and `server/energy_payloads.py`.
 
 ### 4.3 CLI
 
-New console script `spikeforge-energy` ([`energy/cli.py`](spikeforge_targets/energy/cli.py)):
+New console script `spikeforge-energy` ([`energy/cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/energy/cli.py)):
 
 ```
 spikeforge-energy account --topology conv_net --target reference [--sparse]
@@ -196,11 +196,11 @@ spikeforge-energy report  --topology conv_net --target lava_loihi2 --out energy.
 ```
 
 JSON output; `report` writes to `--out` when given, mirroring
-[`_run_export`](spikeforge/cli/verify.py:72).
+[`_run_export`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/cli/verify.py#L72).
 
 ### 4.4 Client
 
-[`EnergyPanel.tsx`](client/src/components/EnergyPanel.tsx) renders the report:
+[`EnergyPanel.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/EnergyPanel.tsx) renders the report:
 a dense-vs-sparse SOP/MAC bar, energy totals with a prominent "estimate" badge, a
 per-stage breakdown, and the target cost source note. Types in
 `client/src/energyTypes.ts`; hook `client/src/hooks/useEnergy.ts`.

@@ -19,7 +19,7 @@ Go multi-repo only where release cadence actually diverges. Details below.
 ## 1. Component inventory
 
 The repository is one Python distribution (`spikeforge`, see
-[`setup.py`](../setup.py)), one FastAPI app (`server/`), one React app
+`setup.py`), one FastAPI app (`server/`), one React app
 (`client/`), plus tests, scripts, plans, and Docker. The Python distribution is
 the interesting part: it is monolithic, but its subpackages already cluster
 into layers with distinct dependencies and audiences.
@@ -33,7 +33,7 @@ You named four; here is what each maps to in the tree.
     per-session lifecycle, static mount of the built client.
   - `client/` — React 18 + Vite 6 + TypeScript dashboard that speaks the
     WebSocket protocol. Already a separate npm package
-    ([`client/package.json`](../client/package.json)) that is `private: true`
+    ([`client/package.json`](https://github.com/Capsize-Games/spikeforge/blob/main/client/package.json)) that is `private: true`
     and has no Python coupling.
 - **Training code** — `spikeforge/training/` (trainer + mixins, AMP,
   multi-device, event engine) plus `spikeforge/encoding/` (rate/latency/
@@ -153,16 +153,16 @@ Verified by scanning imports across `spikeforge/` and `server/`:
 
 The codebase is closer to splittable than its single distribution suggests:
 
-- **Optional extras are declared** in [`setup.py`](../setup.py:49):
+- **Optional extras are declared** in `setup.py`:
   `web`, `nir`, `events`, `onnx`, `hub`, `tracking`, `tracking-wandb`, `norse`,
   `lava`, `docs`.
 - **Optional imports are lazy** behind `api.py` shims:
-  [`nir_bridge/api.py`](../spikeforge/nir_bridge/api.py),
-  [`onnx_bridge/api.py`](../spikeforge/onnx_bridge/api.py),
-  [`targets/backends/api.py`](../spikeforge_targets/backends/api.py),
-  [`events/tonic_api.py`](../spikeforge/events/tonic_api.py),
-  [`hub/probe.py`](../spikeforge_hub/probe.py),
-  [`targets/probe.py`](../spikeforge_targets/probe.py).
+  [`nir_bridge/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py),
+  [`onnx_bridge/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/onnx_bridge/api.py),
+  [`targets/backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py),
+  [`events/tonic_api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/tonic_api.py),
+  [`hub/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/probe.py),
+  [`targets/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py).
 - **The client is already isolated** — its own npm package and build; it talks
   to the server over one WebSocket protocol on a single port (Vite proxies
   `/ws` and `/health` to `:8877`).
@@ -175,7 +175,7 @@ The codebase is closer to splittable than its single distribution suggests:
 
 | Boundary | How it is coupled | Can it split today? |
 |---|---|---|
-| client ↔ server | Hand-mirrored JSON over one WS port; TS types in `client/src/protocolTypes.ts` / `types.ts` / `nirTypes.ts` mirror `server/schemas/*`; parity guarded by [`tests/test_client_animation_payload.py`](../tests/test_client_animation_payload.py). No schema codegen, no protocol version field. | Yes, but the protocol needs a versioned home first. |
+| client ↔ server | Hand-mirrored JSON over one WS port; TS types in `client/src/protocolTypes.ts` / `types.ts` / `nirTypes.ts` mirror `server/schemas/*`; parity guarded by [`tests/test_client_animation_payload.py`](https://github.com/Capsize-Games/spikeforge/blob/main/tests/test_client_animation_payload.py). No schema codegen, no protocol version field. | Yes, but the protocol needs a versioned home first. |
 | server ↔ library | `server/` imports **18** library subpackages; it is an adapter plus the protocol owner. | Yes, as a separate distribution that pins the library. |
 | core ↔ translation/deploy/hub | Optional-extras gated and lazily imported. | Yes, low churn. |
 | tests | 105 files; **208** reference `spikeforge`, **17** reference `server`, 1 cross-contract. | Tests must move with their subject. |

@@ -28,8 +28,8 @@ rejected; it is never silently loaded wrong.
 - Live Hugging Face search/download is opt-in behind the `hub` extra
   (`huggingface_hub`), isolated in one module so its absence is reported, not
   raised. This mirrors the `tonic`/`events` precedent
-  ([`datasets.py`](spikeforge/data/datasets.py:51)) and the isolated SDK
-  probe precedent ([`probe.py`](spikeforge_targets/probe.py:14)).
+  ([`datasets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/datasets.py#L51)) and the isolated SDK
+  probe precedent ([`probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py#L14)).
 
 Why not live-search-only: network dependence, no offline story, and no way to
 keep the honesty rule (an uncurated hit is not a verified, runnable SNN). Why
@@ -48,32 +48,32 @@ compatibility is verified (Phase A3).
 
 | Capability the goal requires | Current reality | Anchor |
 |---|---|---|
-| Model browser | None; only dataset pickers | [`datasets.py`](spikeforge/data/datasets.py:143) |
-| Model download | None; no download path for weights | [`model_store.py`](spikeforge/network/model_store.py:34) |
-| Isolated download worker | Exists for datasets, reusable pattern | [`download_cli.py`](spikeforge/data/download_cli.py:15), [`downloads.py`](server/downloads.py:41) |
-| Progress + cancel UI | Exists for datasets | [`DownloadProgress.tsx`](client/src/components/DownloadProgress.tsx) |
+| Model browser | None; only dataset pickers | [`datasets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/datasets.py#L143) |
+| Model download | None; no download path for weights | [`model_store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_store.py#L34) |
+| Isolated download worker | Exists for datasets, reusable pattern | [`download_cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/download_cli.py#L15), [`downloads.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/downloads.py#L41) |
+| Progress + cancel UI | Exists for datasets | [`DownloadProgress.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/DownloadProgress.tsx) |
 | Checksum/size verification | None | n/a |
-| Offline cache dir | Only `DATA_DIR` / `MODEL_DIR` | [`config.py`](spikeforge/config.py:10) |
-| External NIR import | Partial, file-path only | [`ingest.py`](spikeforge/nir_bridge/ingest.py:21), [`serialization.py`](spikeforge/nir_bridge/serialization.py) |
-| Weight import into a preset | None | [`model_store.py`](spikeforge/network/model_store.py:57) |
-| Compatibility validation | None for foreign artifacts | [`registry.py`](spikeforge/topology/registry.py:129) |
-| HF dependency | Absent | [`setup.py`](setup.py:46) |
+| Offline cache dir | Only `DATA_DIR` / `MODEL_DIR` | [`config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/config.py#L10) |
+| External NIR import | Partial, file-path only | [`ingest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/ingest.py#L21), [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py) |
+| Weight import into a preset | None | [`model_store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_store.py#L57) |
+| Compatibility validation | None for foreign artifacts | [`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/registry.py#L129) |
+| HF dependency | Absent | `setup.py` |
 
 ### 2.1 Invariants that must not break
 
 - The existing dataset `DownloadManager` and its `download_state` payload keys
-  stay unchanged ([`downloads.py`](server/downloads.py:53)); the hub gets its
+  stay unchanged ([`downloads.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/downloads.py#L53)); the hub gets its
   own manager and its own state type.
 - `model_store` remains the local registry for **trained** models; imported
   foreign models land in a separate hub cache and are only *promoted* into
   `MODEL_DIR` after a successful compat check
-  ([`config.py`](spikeforge/config.py:17)).
+  ([`config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/config.py#L17)).
 - NIR import keeps raising the typed errors from
-  [`errors.py`](spikeforge/nir_bridge/errors.py) — never a silent partial
+  [`errors.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/errors.py) — never a silent partial
   load.
 - All new WebSocket fields are additive; the `ClientMessage`/`ServerMessage`
-  literals only grow ([`client_message.py`](server/schemas/client_message.py:15),
-  [`server_message.py`](server/schemas/server_message.py:11)).
+  literals only grow ([`client_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/client_message.py#L15),
+  [`server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L11)).
 
 ---
 
@@ -105,16 +105,16 @@ Modified files:
 
 | File | Change |
 |---|---|
-| [`setup.py`](setup.py:46) | add `hub` extra; add `spikeforge-hub` console script |
-| [`config.py`](spikeforge/config.py:10) | add `HUB_CACHE_DIR` (env `SPIKEFORGE_HUB_DIR`, default `DATA_DIR/hub`) |
-| [`server/protocol_handlers.py`](server/protocol_handlers.py:19) | route `hub_*` actions to `server/hub_handlers.py` |
-| [`server/schemas/client_message.py`](server/schemas/client_message.py:15) | add `hub_list`, `hub_search`, `hub_download`, `hub_cancel`, `hub_inspect`, `hub_import` |
-| [`server/schemas/server_message.py`](server/schemas/server_message.py:11) | add `hub_list`, `hub_search`, `hub_download_state`, `hub_inspect`, `hub_import` |
-| [`client/src/useWebSocket.ts`](client/src/useWebSocket.ts) | dispatch the new replies |
-| [`client/src/App.tsx`](client/src/App.tsx) | mount the `HubPanel` |
+| `setup.py` | add `hub` extra; add `spikeforge-hub` console script |
+| [`config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/config.py#L10) | add `HUB_CACHE_DIR` (env `SPIKEFORGE_HUB_DIR`, default `DATA_DIR/hub`) |
+| [`server/protocol_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/protocol_handlers.py#L19) | route `hub_*` actions to `server/hub_handlers.py` |
+| [`server/schemas/client_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/client_message.py#L15) | add `hub_list`, `hub_search`, `hub_download`, `hub_cancel`, `hub_inspect`, `hub_import` |
+| [`server/schemas/server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L11) | add `hub_list`, `hub_search`, `hub_download_state`, `hub_inspect`, `hub_import` |
+| [`client/src/useWebSocket.ts`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/useWebSocket.ts) | dispatch the new replies |
+| [`client/src/App.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/App.tsx) | mount the `HubPanel` |
 
-New server modules (kept out of [`handlers.py`](server/handlers.py:1) to respect
-the 250-line limit, exactly like [`target_handlers.py`](server/target_handlers.py:1)):
+New server modules (kept out of [`handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/handlers.py#L1) to respect
+the 250-line limit, exactly like [`target_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/target_handlers.py#L1)):
 
 ```
 server/hub_handlers.py    dispatch_hub + per-action handlers
@@ -132,7 +132,7 @@ New client files: `client/src/hubTypes.ts`,
 ## 4. The catalog schema
 
 `hub/models.json` is a versioned list of entries. Each entry is validated into
-a `HubEntry` ([`hub/entry.py`](spikeforge_hub/entry.py)). Required fields:
+a `HubEntry` ([`hub/entry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/entry.py)). Required fields:
 
 | Field | Type | Meaning |
 |---|---|---|
@@ -153,8 +153,8 @@ a `HubEntry` ([`hub/entry.py`](spikeforge_hub/entry.py)). Required fields:
 The catalog loader validates every entry and **reports** unknown frameworks
 rather than dropping them (honesty rule). `catalog.list()` returns JSON-able
 dicts with an additive `available` flag computed from
-[`hub/probe.py`](spikeforge_hub/probe.py), exactly as
-[`datasets.catalog()`](spikeforge/data/datasets.py:143) does.
+[`hub/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/probe.py), exactly as
+[`datasets.catalog()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/datasets.py#L143) does.
 
 Proposed seed entries (≥12 across ≥5 frameworks): the four shipped presets as
 bundled NIR graphs, a small SpikingJelly reference, a Norse reference, a Lava
@@ -165,21 +165,21 @@ reference, and a handful of allow-listed HF SNN repos.
 ## 5. Download design
 
 Reuse the **isolated child-process worker** pattern verbatim
-([`download_cli.py`](spikeforge/data/download_cli.py:15),
-[`downloads.py`](server/downloads.py:87)) so a download never blocks the
+([`download_cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/download_cli.py#L15),
+[`downloads.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/downloads.py#L87)) so a download never blocks the
 FastAPI event loop and can be terminated to cancel in flight.
 
-- [`hub/download_cli.py`](spikeforge_hub/download_cli.py) downloads one
+- [`hub/download_cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/download_cli.py) downloads one
   entry (or HF repo) into the cache, then verifies checksum and size via
-  [`hub/verify.py`](spikeforge_hub/verify.py). Non-zero exit on
+  [`hub/verify.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/verify.py). Non-zero exit on
   verification failure.
-- [`hub/downloads.py`](spikeforge_hub/downloads.py) mirrors
+- [`hub/downloads.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/downloads.py) mirrors
   `DownloadManager`: `ensure`, `_poll`, `_finish`, `snapshot`, `cancel`, with a
   `hub_download_state` payload carrying `{id, status, bytes, total_bytes,
   verified}`. Terminal states stay `{idle, downloading, done, cancelled,
-  error}` for consistency with [`downloads.py`](server/downloads.py:49).
+  error}` for consistency with [`downloads.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/downloads.py#L49).
 - Progress is measured by cache-dir byte delta (same best-effort approach as
-  [`_dir_bytes()`](server/downloads.py:29)); when `huggingface_hub` exposes a
+  [`_dir_bytes()`](https://github.com/Capsize-Games/spikeforge/blob/main/server/downloads.py#L29)); when `huggingface_hub` exposes a
   total, `total_bytes` is filled, else `null` (honest unknown).
 - The offline cache dir is `HUB_CACHE_DIR` under `DATA_DIR`, gitignored like
   `MODEL_DIR`.
@@ -191,22 +191,22 @@ FastAPI event loop and can be terminated to cancel in flight.
 Import is a three-gate funnel; a model must pass each gate or be explicitly
 rejected with a typed reason.
 
-1. **Inspect** ([`hub/inspect.py`](spikeforge_hub/inspect.py)): detect the
+1. **Inspect** ([`hub/inspect.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/inspect.py)): detect the
    artifact kind (`nir_graph`, `state_dict`, `framework_weights`) and describe
    its structure without committing. NIR artifacts are summarized with
-   [`graph_summary`](spikeforge/nir_bridge/exporter.py:86); state dicts are
+   [`graph_summary`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/exporter.py#L86); state dicts are
    described by key/shape. Unknown or unreadable artifacts are rejected with
    `HubArtifactError`.
-2. **Compat** ([`hub/compat.py`](spikeforge_hub/compat.py)): compare the
+2. **Compat** ([`hub/compat.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/compat.py)): compare the
    inspected structure against the shipped presets in
-   [`topology/registry.py`](spikeforge/topology/registry.py:78). Produce a
+   [`topology/registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/registry.py#L78). Produce a
    `CompatibilityVerdict`: `exact`, `mappable` (with the stage mapping), or
    `incompatible` (with the specific mismatches named).
-3. **Promote** ([`hub/import_model.py`](spikeforge_hub/import_model.py)):
+3. **Promote** ([`hub/import_model.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/import_model.py)):
    only on `exact`/`mappable`, build the preset via
-   [`build_topology`](spikeforge/topology/registry.py:129), load weights via
-   [`hub/weight_map.py`](spikeforge_hub/weight_map.py), run a drift check
-   with [`validate`](spikeforge/nir_bridge/__init__.py:39), and only then
+   [`build_topology`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/registry.py#L129), load weights via
+   [`hub/weight_map.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/weight_map.py), run a drift check
+   with [`validate`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/__init__.py#L39), and only then
    save into `MODEL_DIR` with hub provenance recorded in `meta`.
 
 This satisfies "reported and either mapped or explicitly rejected, never
@@ -214,7 +214,7 @@ silently loaded wrong". The weight loader reuses `load_state_dict` semantics
 and refuses strict mismatches, reporting missing/unexpected keys.
 
 NIR-only models that match no preset are still runnable: they are registered as
-**imported NIR graphs** ([`ingest.py`](spikeforge/nir_bridge/ingest.py:21))
+**imported NIR graphs** ([`ingest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/ingest.py#L21))
 and executed by the reference interpreter, so import is useful even without a
 preset match.
 
@@ -223,7 +223,7 @@ preset match.
 ## 7. WebSocket surface
 
 Request/response shapes (all `payload` additive; errors use the existing
-`error` type per [`target_handlers.py`](server/target_handlers.py:87)).
+`error` type per [`target_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/target_handlers.py#L87)).
 
 | Action | Request fields | Reply | Reply payload |
 |---|---|---|---|
@@ -242,8 +242,8 @@ incompatible, so the client can render *why*.
 
 ## 8. CLI surface (`spikeforge-hub`)
 
-[`hub/cli.py`](spikeforge_hub/cli.py), mirroring the argparse style of
-[`target_cli.py`](spikeforge/cli/target_cli.py:166):
+[`hub/cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/cli.py), mirroring the argparse style of
+[`target_cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/cli/target_cli.py#L164):
 
 ```
 spikeforge-hub list [--framework snntorch] [--available]
@@ -255,21 +255,21 @@ spikeforge-hub import <id> [--topology conv_net]
 
 Every command prints JSON. `import` exits non-zero when the verdict is
 `incompatible`, so it doubles as a CI gate (same convention as
-[`deploy_exit`](spikeforge/cli/target_cli.py:86)).
+[`deploy_exit`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/cli/target_cli.py#L80)).
 
 ---
 
 ## 9. Client panel
 
-[`HubPanel.tsx`](client/src/components/HubPanel.tsx) is a browser + downloader:
+[`HubPanel.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/HubPanel.tsx) is a browser + downloader:
 
 - Filter bar: framework, kind, availability.
-- Entry cards ([`HubEntryCard.tsx`](client/src/components/HubEntryCard.tsx)):
+- Entry cards ([`HubEntryCard.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/HubEntryCard.tsx)):
   name, framework badge, kind, size, license, `available` state, and a
-  [`HubCompatBadge.tsx`](client/src/components/HubCompatBadge.tsx) showing the
+  [`HubCompatBadge.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/HubCompatBadge.tsx) showing the
   compat verdict.
 - Download row reuses the existing progress UX
-  ([`DownloadProgress.tsx`](client/src/components/DownloadProgress.tsx)) and
+  ([`DownloadProgress.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/DownloadProgress.tsx)) and
   adds cancel + verified state.
 - Import action surfaces the inspect report and the compat verdict inline; an
   incompatible model shows the named mismatches rather than a generic failure.
@@ -321,7 +321,7 @@ Types live in `client/src/hubTypes.ts` (no `any`, 80-column).
   decision (decision 1 in the roadmap). Default: metadata-only catalog; fetch
   weights on demand.
 - **Network flakiness / HF API drift:** isolated in `hub/hf_api.py` behind the
-  `hub` extra, exactly like [`api.py`](spikeforge/nir_bridge/api.py:1).
+  `hub` extra, exactly like [`api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py#L1).
 - **Checksum unknowns:** when a source publishes no checksum, `sha256` is
   `null` and the verifier reports "unverified" rather than passing silently
   (honesty rule).

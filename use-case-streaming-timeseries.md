@@ -68,15 +68,15 @@ machinery (W1/W2/W3).
   stride, channel order) stored in the bundle (W2). This is what prevents
   train/serve skew.
 - **Repo fit:** windowing/normalization belongs to `spikeforge-io` (W7); the
-  synthetic generator parallels [`sequence_source.py`](spikeforge/data/sequence_source.py:1).
+  synthetic generator parallels [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1).
 
 ### 3.2 Encoding
 - **Primary coding:** `delta` over the window (temporal change is the signal),
   with `rate` as a fallback baseline; both from
-  [`spike_encoder.py`](spikeforge/encoding/spike_encoder.py:1) and frozen in the
-  bundle ([`encode_config.schema.json`](protocol/payloads/encode_config.schema.json:1)).
+  [`spike_encoder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L1) and frozen in the
+  bundle ([`encode_config.schema.json`](https://github.com/Capsize-Games/spikeforge/blob/main/protocol/payloads/encode_config.schema.json#L1)).
 - **Input shape:** `[T, B, L, D]` windows, matching the sequence presets
-  ([`sequence_presets.py`](spikeforge/topology/sequence_presets.py:1)) and the
+  ([`sequence_presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/sequence_presets.py#L1)) and the
   simulator's `[T, …]` contract.
 - **Deliverable:** `spikeforge.serving.preprocess.encode(sample, spec) -> spikes`,
   the single function both training and serving must call (W2).
@@ -84,21 +84,21 @@ machinery (W1/W2/W3).
 ### 3.3 Model
 - **Topology:** `sequence_mlp` (NIR-exportable, `[T, B, L, D]`) as the primary;
   `fc_small`/`fc_legacy` as the tabular baseline. Declared once as a
-  `TopologySpec` ([`spec.py`](spikeforge/topology/spec.py:1)).
+  `TopologySpec` ([`spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1)).
 - **Head:** softmax classifier by default; an **anomaly** variant swaps the head
   for a one-class score (e.g. energy/negative-log-likelihood) while reusing the
   same temporal trunk.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, AMP/BPTT scale-ups, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Classification: F1 / balanced accuracy / per-class recall. Anomaly: AUROC /
   AUPRC with a false-positive budget.
 - Validation: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)).
 - A **reproducibility manifest** is written with every run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -109,15 +109,15 @@ machinery (W1/W2/W3).
   map), `weights.pt`, `encode_config.json`, `preprocessing.json`,
   `graph.nir.json`, checksums/signature. Built from a checkpoint + the frozen
   encode/preprocessing specs.
-- Anchors: [`model_store.py`](spikeforge/network/model_store.py:41),
-  [`serialization.py`](spikeforge/nir_bridge/serialization.py:52).
+- Anchors: [`model_store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_store.py#L41),
+  [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52).
 
 ### 4.2 Stateful runtime (W1)
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; carried state serializable via a `StateTree`
-  (numpy-tagged, like [`array_codec.py`](spikeforge/nir_bridge/array_codec.py:1)).
+  (numpy-tagged, like [`array_codec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/array_codec.py#L1)).
 - Shares the per-step body with the closed loop extracted from
-  [`execution.py`](spikeforge/simulator/execution.py:1), so streaming and batch
+  [`execution.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/execution.py#L1), so streaming and batch
   cannot diverge. `Trajectory` and `run()` stay unchanged.
 
 ### 4.3 Service (W3)
@@ -128,12 +128,12 @@ machinery (W1/W2/W3).
   routing is a later extension.
 
 ### 4.4 Observability (W6)
-- Prometheus/OTel over [`observability/registry.py`](spikeforge/observability/registry.py:1):
+- Prometheus/OTel over [`observability/registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1):
   request latency histogram, throughput, queue depth, spike rate/sparsity per
   stage, anomaly-score distribution.
 - Serving benchmark: p50/p99 latency, throughput at concurrency N, cold start,
   peak memory, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.5 Delivery & operations (W7)
 - Minimal inference container + compose profile; promotion `dev -> staging -> prod`

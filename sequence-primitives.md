@@ -10,7 +10,7 @@ before, and `fc_legacy` keeps its `_fc1/_lif1/_fc2/_lif2` contract.
 
 ### New stage kinds
 
-[`topology/kinds.py`](../spikeforge/topology/kinds.py:8) grows `conv1d`,
+[`topology/kinds.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/kinds.py#L8) grows `conv1d`,
 `maxpool1d`, `maxpool2d`, `embedding`, `layer_norm`, `batch_norm`, `dropout`,
 `positional_encoding`, `attention`, and `multihead_attention`, each with a
 module factory and an explicit NIR contract — `mapped`, `passthrough`
@@ -30,8 +30,8 @@ module factory and an explicit NIR contract — `mapped`, `passthrough`
   introspection — the honest `alpha` precedent, applied to stages.
 
 The toy token task
-([`data/sequence_source.py`](../spikeforge/data/sequence_source.py:1))
+([`data/sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1))
 supplies `[T, B, L, D]` frames, and the client
-[`StageNeuronEditor`](../client/src/components/StageNeuronEditor.tsx:1) edits the
+[`StageNeuronEditor`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/StageNeuronEditor.tsx#L1) edits the
 per-stage configuration. This enables sequence/attention *experimentation*, not
 production LLM training.

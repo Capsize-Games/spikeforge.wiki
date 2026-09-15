@@ -17,6 +17,9 @@ install, extras, CLI, and the honest limitations — start with the README.
   program: six workstreams, interfaces, and the acceptance bar.
 - [Ecosystem roadmap](ecosystem-roadmap) — the earlier ecosystem
   plan this program builds on.
+- [Ecosystem listings](ecosystem-listings) — the two directories this
+  field searches (NIR's framework table, Open Neuromorphic's software guide),
+  what each currently lists, and drafted submissions for both.
 
 ## Architecture
 
@@ -111,13 +114,13 @@ memory, not a scoped production feature.
   capability, organised by goal.
 - [Examples](Examples) — small, runnable, offline-safe scripts,
   one per core journey, with the real output each one prints.
-- [Open-source checklist](OPEN_SOURCE_CHECKLIST.md) — the pre-release
+- [Open-source checklist](https://github.com/Capsize-Games/spikeforge/blob/main/OPEN_SOURCE_CHECKLIST.md) — the pre-release
   readiness checklist (licensing, community, CI, packaging, docs).
 
 ## Reference
 
-- [Project rules](rules.md) — the style and architecture contract.
-- [Integration plan](INTEGRATION_PLAN.md) — the original integration notes.
+- [Project rules](https://github.com/Capsize-Games/spikeforge/blob/main/rules.md) — the style and architecture contract.
+- [Integration plan](https://github.com/Capsize-Games/spikeforge/blob/main/INTEGRATION_PLAN.md) — the original integration notes.
 
 ## Building these docs
 

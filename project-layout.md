@@ -250,5 +250,5 @@ client/                      Vite + React + TypeScript dashboard
 
 Code is kept tidy by construction: modules are grouped into focused
 subpackages, almost every Python file is under 250 lines (the one exception,
-[`server/messages.py`](../server/messages.py:1), is tracked as style debt), every
+[`server/messages.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/messages.py#L1), is tracked as style debt), every
 Python function stays under 20 lines, and each class lives in its own file.

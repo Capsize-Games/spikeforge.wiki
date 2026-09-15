@@ -44,7 +44,7 @@ and the model is compact enough for a wearable CPU.
   reported probability means what it says.
 - Traceability: every run carries a reproducibility manifest and a dataset →
   model → bundle → deployment lineage record; bit-exactness verified on a fixture
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)).
 - Privacy: PHI stays on-device in the reference path; only de-identified metrics
   leave. Zero hardware.
 
@@ -75,7 +75,7 @@ flowchart LR
 - **Sources:** a public de-identified bio-signal dataset (e.g. CHB-MIT-style EEG
   or a public ECG arrhythmia set) for the real adapter; a deterministic synthetic
   generator with annotated events for CI (paralleling
-  [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Contract:** frozen `preprocessing.json` (montage/channel order, sample rate,
   bandpass/filter specs, window `L`, stride 1, per-channel normalization) in the
   bundle; **splits are subject-disjoint** to avoid leakage.
@@ -86,30 +86,30 @@ flowchart LR
 - **Primary coding:** `delta` over the window (change in the signal is the event
   signal) with `latency` as the alternative for spike-time-sensitive events and
   `rate` as baseline; frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1).
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1).
 - **Input shape:** `[T, B, L, D]` windows, matching
-  [`sequence_presets.py`](spikeforge/topology/sequence_presets.py:1).
+  [`sequence_presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/sequence_presets.py#L1).
 
 ### 3.3 Model
 - **Topology:** `sequence_mlp` (NIR-exportable) as the primary; `fc_small` as the
   wearable baseline. Declared once as a
-  [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Head:** per-window event classifier with an additive **calibration** step
   (temperature scaling fitted on validation); a state-regression variant for
   fatigue.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Subject-independent sensitivity/specificity/AUROC; event-detection latency.
 - **Calibration:** reliability diagram + ECE on validation.
 - **Traceability:** reproducibility manifest
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)) and a lineage record
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)) and a lineage record
   (dataset → model → bundle → deployment) built on the registry governance
-  ([`registry.py`](spikeforge_hub/registry.py:1)).
+  ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/registry.py#L1)).
 - Validation: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)).
 
 ---
 
@@ -120,47 +120,47 @@ flowchart LR
   map, calibration parameters, lineage), `weights.pt`, `encode_config.json`,
   `preprocessing.json`, `graph.nir.json`, checksums/**signature** (approval
   gate).
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1) — for a wearable, the state is
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1) — for a wearable, the state is
   compact and serializable between sessions.
 - Shares the per-step body with the closed loop
-  ([`step.py`](spikeforge/serving/step.py:1)).
+  ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Per-patient/session ids; auth mandatory; request timeouts; **only de-identified
   telemetry** is exported to `/metrics`.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive `predict`/`stream`
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` replays a
-  recorded de-identified recording ([`replay.py`](spikeforge_io/replay.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` replays a
+  recorded de-identified recording ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   latency histogram, sensitivity/specificity proxy, alarm count, calibration
   drift — **no PHI**.
 - Serving benchmark p50/p99 + throughput, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
-- Pruning ([`pruning.py`](spikeforge/compression/pruning.py:1)) to fit a wearable
+- Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) to fit a wearable
   budget plus weight-only/activation quantization
-  ([`activation_quant.py`](spikeforge_targets/activation_quant.py:1),
-  [`quantize.py`](spikeforge_targets/quantize.py:103)); any sensitivity drift is
+  ([`activation_quant.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant.py#L1),
+  [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); any sensitivity drift is
   recorded and a regression beyond tolerance **fails the release gate**.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the `sequence_mlp` topology on `reference`, `norse`, and
   `lava_loihi2` with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); `estimate: true`,
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); `estimate: true`,
   `available: false` with a reason when an SDK is absent. No clinical claim is
   attached to any simulator run.
 
@@ -186,8 +186,8 @@ chip-less bio-signal story with its evidence discipline intact.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1 (released `spikeforge/serving/` + signed
-[`DeploymentBundle`](spikeforge/serving/bundle.py:1)); PT-W2 (frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3 `spikeforge-serve`;
+[`DeploymentBundle`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1)); PT-W2 (frozen
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3 `spikeforge-serve`;
 PT-W5 compression/quantization; PT-W6 observability; PT-W7 registry governance +
 I/O. Tracked by umbrella issue #12; reference implementation UC-1 (released in
 spikeforge 0.3.0).

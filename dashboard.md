@@ -7,10 +7,10 @@ existing WebSocket protocol, so nothing needs a page reload.
 ### Screenshots
 
 The overview capture below exists
-([`images/dashboard.png`](../images/dashboard.png), also the README hero
+([`images/dashboard.png`](https://github.com/Capsize-Games/spikeforge/blob/main/images/dashboard.png), also the README hero
 image); the other four are still open.
 
-![spikeforge dashboard — Model & Data panel](../images/dashboard.png)
+![spikeforge dashboard — Model & Data panel](https://raw.githubusercontent.com/Capsize-Games/spikeforge/main/images/dashboard.png)
 
 > **Maintainer note — partial: one of five captures done.** The overview
 > above was captured from a real browser session. The remaining four were

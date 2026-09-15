@@ -8,8 +8,8 @@ import/export surface with a round-trip fidelity guarantee. Every surface
 
 ### Target registry and availability model
 
-[`spikeforge_targets/`](../spikeforge_targets/__init__.py:1) declares
-what each target *can* run as a [`TargetSpec`](../spikeforge_targets/target_spec.py:10):
+[`spikeforge_targets/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/__init__.py#L1) declares
+what each target *can* run as a [`TargetSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/target_spec.py#L10):
 its kind, the pip `extra` that would install its SDK, the primitives it
 supports, its substitutions, and its constraints (dtype, timestep,
 quantization). The registry ships:
@@ -25,8 +25,8 @@ quantization). The registry ships:
 
 SDKs are optional and are reported **honestly**. Availability is resolved on
 demand through isolated probes
-([`targets/probe.py`](../spikeforge_targets/probe.py:1) and
-[`targets/backends/api.py`](../spikeforge_targets/backends/api.py:1) — the
+([`targets/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py#L1) and
+[`targets/backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L1) — the
 only modules that import a backend SDK; both import nothing at module load
 time). A target whose SDK is absent is returned with `"available": false` and
 named in the report notes; it is never hidden or silently treated as ready.
@@ -35,9 +35,9 @@ executable backends when their extras are installed (see WS-B above).
 
 ### Capability matrix
 
-[`classify(graph_or_spec, target)`](../spikeforge_targets/capability_matrix.py:13)
+[`classify(graph_or_spec, target)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/capability_matrix.py#L13)
 places every node of a graph in exactly one
-[`CapabilityMatrix`](../spikeforge_targets/matrix_result.py:10) bucket:
+[`CapabilityMatrix`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/matrix_result.py#L10) bucket:
 
 - **supported** — the target runs the node's primitive natively.
 - **substituted** — the target lacks the primitive but declares a replacement
@@ -52,7 +52,7 @@ dropped**.
 
 ### Deployment report and `deployable`
 
-[`deployment_report(spec_or_graph, target)`](../spikeforge_targets/report.py:47)
+[`deployment_report(spec_or_graph, target)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/report.py#L47)
 returns JSON carrying the classified `nodes` (with per-bucket counts), the
 target's `constraints`, an optional `validation` drift section, and
 human-readable `notes`. `deployable` is true **only** when the target is
@@ -62,27 +62,27 @@ command and the WebSocket `deployment_report` action emit the same payload.
 
 ### External NIR import/export and round-trip fidelity
 
-[`spikeforge/nir_bridge/`](../spikeforge/nir_bridge/__init__.py:1)
+[`spikeforge/nir_bridge/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/__init__.py#L1)
 grows a cross-library surface:
 
-- [`save_graph`](../spikeforge/nir_bridge/serialization.py:52) /
-  [`load_graph`](../spikeforge/nir_bridge/serialization.py:125) persist a
+- [`save_graph`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52) /
+  [`load_graph`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L125) persist a
   graph in a version-stamped JSON envelope. Node semantics stay owned by
   `nir`'s own `to_dict`/`dict2NIRNode`; numpy values are tagged with dtype and
   shape, so a reload reconstructs the exact array rather than a rounded list.
-- [`load_external`](../spikeforge/nir_bridge/ingest.py:21) /
-  [`interpret_graph`](../spikeforge/nir_bridge/ingest.py:30) /
-  [`interpret_file`](../spikeforge/nir_bridge/ingest.py:35) ingest a graph
+- [`load_external`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/ingest.py#L21) /
+  [`interpret_graph`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/ingest.py#L30) /
+  [`interpret_file`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/ingest.py#L35) ingest a graph
   produced elsewhere and run it on the independent interpreter, which never
   touches snnTorch.
-- [`roundtrip`](../spikeforge/nir_bridge/roundtrip.py:84) persists, reloads,
+- [`roundtrip`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/roundtrip.py#L84) persists, reloads,
   and compares the reloaded interpretation against the in-memory export. The
   report is `identical: true` only when every spike and membrane trace and the
   readout match with zero maximum absolute error.
 
 Failures are typed and named, never silent:
 `GraphNotFoundError`, `MalformedGraphError`, `UnknownNodeKindError`, and
-`UnsupportedNodeError` ([`errors.py`](../spikeforge/nir_bridge/errors.py:1)).
+`UnsupportedNodeError` ([`errors.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/errors.py#L1)).
 
 ### CLI subcommands
 
@@ -108,12 +108,12 @@ that `export --out` writes.
 
 ### Simulator-backed test-deploy matrix
 
-[`test_deploy.run_matrix(graph, spikes)`](../spikeforge_targets/test_deploy.py:1)
+[`test_deploy.run_matrix(graph, spikes)`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)
 runs one graph across **every** registered target and returns a
-[`TestDeployMatrix`](../spikeforge_targets/test_deploy_result.py:60) with one
-[`DeployCell`](../spikeforge_targets/test_deploy_result.py:25) per target. Each
+[`TestDeployMatrix`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy_result.py#L60) with one
+[`DeployCell`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy_result.py#L25) per target. Each
 cell carries the target's capability classification
-([`classify`](../spikeforge_targets/capability_matrix.py:13)) plus its
+([`classify`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/capability_matrix.py#L13)) plus its
 deployment outcome: `status` (`ok`/`unavailable`/`error`), the execution
 `path` (e.g. a Lava emulator), a named `reason` when it did not complete, and
 the reference `parity` comparison.
@@ -152,7 +152,7 @@ python -m spikeforge.cli.verify test-deploy --topology fc_legacy --targets refer
 ### WebSocket actions
 
 Two read-only actions were added, with client types in
-[`client/src/targetTypes.ts`](../client/src/targetTypes.ts:1):
+[`client/src/targetTypes.ts`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/targetTypes.ts#L1):
 
 | Action | Reply | Payload |
 |---|---|---|
@@ -166,7 +166,7 @@ never fabricated.
 ### TargetsPanel
 
 The dashboard renders a
-[`TargetsPanel`](../client/src/components/TargetsPanel.tsx:19): it lists the
+[`TargetsPanel`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/TargetsPanel.tsx#L19): it lists the
 registry (kind, extra, availability), lets you select a target, and shows its
 deployment report as supported/substituted/unsupported buckets, a constraint
 table, and the optional drift table. A report is only shown when its target

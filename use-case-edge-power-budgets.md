@@ -73,7 +73,7 @@ flowchart LR
 ### 3.1 Data
 - **Sources:** reuse a UC-1-style numeric stream or a small vision/keyword set
   for the edge profile; a deterministic synthetic generator for CI
-  (paralleling [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  (paralleling [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Contract:** frozen `preprocessing.json` (window/normalization) in the bundle;
   the **compression recipe** (pruning strategy/level, quantization scheme,
   calibration set hash) is recorded in the manifest.
@@ -81,37 +81,37 @@ flowchart LR
 ### 3.2 Encoding
 - **Primary coding:** `rate` (cheapest to compute on edge) with `delta` as the
   streaming alternative; frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1). The encoder's cost is part
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1). The encoder's cost is part
   of the budget, not an afterthought.
 
 ### 3.3 Model
 - **Topology:** `fc_small`/`sequence_mlp` (NIR-exportable) chosen for the target;
-  [`builder.py`](spikeforge/topology/builder.py:1) for a size-tuned variant.
-  Declared once as a [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`builder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/builder.py#L1) for a size-tuned variant.
+  Declared once as a [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Compression pipeline (the core deliverable):**
-  - pruning via [`pruning.py`](spikeforge/compression/pruning.py:1) with the
-    achieved-vs-target [`PruningReport`](spikeforge/compression/pruning.py:48);
+  - pruning via [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) with the
+    achieved-vs-target [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48);
   - weight-only **and** activation/membrane quantization via
-    [`quantize_schemes.py`](spikeforge_targets/quantize_schemes.py:1) and
-    [`activation_quant.py`](spikeforge_targets/activation_quant.py:1);
-  - export via [`quantize.py`](spikeforge_targets/quantize.py:103) and NIR
-    ([`serialization.py`](spikeforge/nir_bridge/serialization.py:52)).
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+    [`quantize_schemes.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize_schemes.py#L1) and
+    [`activation_quant.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant.py#L1);
+  - export via [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103) and NIR
+    ([`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52)).
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Accuracy/F1 retained vs the fp32 model; **drift** from
-  [`drift.py`](spikeforge/nir_bridge/drift.py:1) is the gate.
+  [`drift.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/drift.py#L1) is the gate.
 - **Budget matrix:** size (KB of weights/activations), per-inference latency
   p50/p99, estimated energy per inference
-  ([`accounting.py`](spikeforge_targets/energy/accounting.py:1)), spike density,
+  ([`accounting.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/energy/accounting.py#L1)), spike density,
   op count — one row per target profile.
 - Unapplied quantization schemes are **reported, not ignored**
-  ([`quantize_report.py`](spikeforge_targets/quantize_report.py:1)).
+  ([`quantize_report.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize_report.py#L1)).
 - Validation: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); manifest per run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); manifest per run
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -121,33 +121,33 @@ flowchart LR
 - `model.spkf` with `manifest.json` (spec, versions, expected metrics, **budget
   matrix**, compression recipe), `weights.pt` (quantized), `encode_config.json`,
   `preprocessing.json`, `graph.nir.json`, checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1). The session is the edge
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1). The session is the edge
   reference implementation; the budget matrix is measured through it.
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1));
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1));
   on the edge, the in-process session is the primary path.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive `predict`/`stream`
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` supplies
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` supplies
   compact windowing/replay for the edge fixture
-  ([`windowing.py`](spikeforge_io/windowing.py:1)).
+  ([`windowing.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/windowing.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   per-inference latency histogram, artifact size, spike density, op count,
   quantized-range coverage — plus the budget matrix readout.
 - Serving benchmark p50/p99 + throughput + peak memory, wired into the regression
-  gate ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  gate ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
 - This use case **is** the compression path; the option is fully exercised
@@ -156,7 +156,7 @@ flowchart LR
 ### 4.7 Test-deploy matrix row
 - Test-deploy the compressed topology on `reference`, `norse`, and `lava_loihi2`
   (CPU emulator) with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); **`estimate: true`**
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); **`estimate: true`**
   on every cell and no device measurement is implied. `speck`/`xylo`/`spinnaker2`
   report `available: false` with a named reason when their SDKs are absent.
 
@@ -183,7 +183,7 @@ chip-less edge-budget story.
 
 **Depends on:** PT-W5 (compression + quantization — the keystone for this use
 case); PT-W1 (released `spikeforge/serving/` + bundle); PT-W2 (frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3 `spikeforge-serve`;
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3 `spikeforge-serve`;
 PT-W6 observability/benchmarks; PT-W7 registry/export. Tracked by umbrella issue
 #12; reference implementation UC-1 (released in spikeforge 0.3.0).
 
@@ -196,7 +196,7 @@ reproducing vendor numerics; reproducing neuromorphic-chip energy advantages.
 | Risk | Mitigation |
 |---|---|
 | Compression destroys accuracy | drift gate refuses artifacts beyond tolerance; report retained metric per profile |
-| Budget matrix read as a power claim | every energy row carries `estimate: true` and the note from [`test_deploy.py`](spikeforge_targets/test_deploy.py:44) |
+| Budget matrix read as a power claim | every energy row carries `estimate: true` and the note from [`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L44) |
 | Quantization scheme silently unsupported | unapplied schemes are reported, never ignored |
 | Encoder cost excluded from the budget | encode cost is a measured row in the matrix |
 

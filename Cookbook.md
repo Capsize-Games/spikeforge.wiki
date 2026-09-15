@@ -63,7 +63,7 @@ pip install -e "./packages/spikeforge[dev]"
 ```
 
 **Extras matrix** (declared in
-[`packages/spikeforge/pyproject.toml`](packages/spikeforge/pyproject.toml)):
+[`packages/spikeforge/pyproject.toml`](https://github.com/Capsize-Games/spikeforge/blob/main/packages/spikeforge/pyproject.toml)):
 
 The dashboard/WebSocket server is not a core extra; it is the
 `packages/spikeforge-server` distribution. The model hub is its own
@@ -126,7 +126,7 @@ without the dashboard.
 **Command.**
 
 ```python
-from spikeforge.training.training_engine import TrainingEngine
+from spikeforge import TrainingEngine
 
 eng = TrainingEngine(
     dataset="mnist", hidden=32, epochs=1, num_steps=5,

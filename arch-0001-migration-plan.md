@@ -31,10 +31,10 @@ Goal: make the boundaries real without moving a file.
    `uvicorn`; add `scripts/check_core_boundary.py`; add the `headless` CI step
    ([`plans/arch-0001-core-boundary.md`](arch-0001-core-boundary)).
 4. Remove the `web` extra from core; make it the server distribution's base
-   dependencies. Update [`docker-compose.yml`](docker-compose.yml) and
-   [`Dockerfile`](Dockerfile) to install `spikeforge-server`.
+   dependencies. Update [`docker-compose.yml`](https://github.com/Capsize-Games/spikeforge/blob/main/docker-compose.yml) and
+   [`Dockerfile`](https://github.com/Capsize-Games/spikeforge/blob/main/Dockerfile) to install `spikeforge-server`.
 5. Port `tests/test_packaging_profiles.py` to read the new
-   `packages/*/pyproject.toml` files instead of [`setup.py`](setup.py).
+   `packages/*/pyproject.toml` files instead of `setup.py`.
 
 **No test moves.** Tests stay where they are because nothing has moved.
 
@@ -52,7 +52,7 @@ protocol work is additive and can remain.
 4. Keep `client/` in core for one release as a read-only mirror, then delete it.
 
 **Test relocation:** the parity tests
-([`tests/test_client_animation_payload.py`](tests/test_client_animation_payload.py)
+([`tests/test_client_animation_payload.py`](https://github.com/Capsize-Games/spikeforge/blob/main/tests/test_client_animation_payload.py)
 and the schema parity test) **stay in core**, because core owns `protocol/` and
 is the cross-contract authority. Their inputs become the pinned generated TS
 artifact rather than a live `client/` checkout.

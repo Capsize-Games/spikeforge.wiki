@@ -26,7 +26,7 @@ one real coupling: `server/schemas/client_message.py` and
 `Literal` `type` discriminator and **no version field**, `server/messages.py`
 emits bare dicts through `ws.send_json` via `send_locked`, and the TS types are
 hand-mirrored. A single Python test
-([`tests/test_client_animation_payload.py`](tests/test_client_animation_payload.py))
+([`tests/test_client_animation_payload.py`](https://github.com/Capsize-Games/spikeforge/blob/main/tests/test_client_animation_payload.py))
 is the only guard. That is tolerable while client and server share a repo; it is
 not tolerable once Phase 2 extracts the dashboard. The contract must become
 explicit first, which is exactly why
@@ -63,7 +63,7 @@ default — this is what makes the additive-by-default policy below enforceable.
 ### Client to server — `protocol/client_message.schema.json`
 
 The `type` enum captures all inbound message kinds. The source literal in
-[`server/schemas/client_message.py`](server/schemas/client_message.py:16) lists
+[`server/schemas/client_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/client_message.py#L16) lists
 **35** tokens today (see Corrections); the schema is generated to match the
 source and must stay in sync via the parity test.
 
@@ -141,7 +141,7 @@ source and must stay in sync via the parity test.
 The outbound envelope MUST declare `kind`. Today `server/messages.py` emits a
 `kind` field (for example `server/messages.py:57` and `server/messages.py:67`)
 that the pydantic `ServerMessage` in
-[`server/schemas/server_message.py`](server/schemas/server_message.py:8) does not
+[`server/schemas/server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L8) does not
 declare and does not strip, so it already travels on the wire as an undeclared
 property. Making it explicit in the schema removes the shadow contract (see
 Corrections).
@@ -206,7 +206,7 @@ generated-type change without a schema change a failure too.
 
 ## How the existing parity test evolves
 
-[`tests/test_client_animation_payload.py`](tests/test_client_animation_payload.py)
+[`tests/test_client_animation_payload.py`](https://github.com/Capsize-Games/spikeforge/blob/main/tests/test_client_animation_payload.py)
 stays and keeps its exact role: it is the cross-package integration test that
 proves a real emitted animation payload matches the client's expected shape. It
 is joined by a new `tests/test_protocol_schema_parity.py` that asserts:
@@ -228,9 +228,9 @@ dashboard extraction ([`plans/arch-0001-migration-plan.md`](arch-0001-migration-
 
 - **Closed-enum counts.** The issue brief states "33 inbound / 36 outbound". The
   verified source literal in
-  [`server/schemas/client_message.py`](server/schemas/client_message.py:16)
+  [`server/schemas/client_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/client_message.py#L16)
   lists **35** inbound tokens and
-  [`server/schemas/server_message.py`](server/schemas/server_message.py:11)
+  [`server/schemas/server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L11)
   lists **36** outbound tokens. The schema enums above match the verified
   source; the parity test is the authority and will fail loudly if either drifts.
 - **`kind` is an undeclared wire field.** See the outbound envelope note above;

@@ -12,7 +12,7 @@ own standalone command.
 From the dashboard: **Model & Data → Model → Bundle**, pick a saved
 checkpoint, and click **Download .spkf**. The browser downloads a real file —
 `GET /api/bundle/<name>` builds it server-side from the checkpoint via
-[`spikeforge.serving.bundle.build`](../spikeforge/serving/bundle.py) and
+[`spikeforge.serving.bundle.build`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py) and
 streams it back.
 
 From Python:
@@ -26,7 +26,7 @@ build("my_model", out="my_model.spkf")
 A `.spkf` is a zip with a fixed entry set — `manifest.json` (topology,
 encode config, label map, provenance), `weights.pt`, and a `SHA256SUMS`
 integrity file — documented in full in
-[`spikeforge/serving/bundle_manifest.py`](../spikeforge/serving/bundle_manifest.py).
+[`spikeforge/serving/bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py).
 It carries no training code, no optimizer state, and no dataset.
 
 ## Running a bundle
@@ -43,7 +43,7 @@ echo '{"frames": [[...]], "encoded": true}' | spikeforge-serve run my_model.spkf
 ```
 
 The one-shot `run` path and the HTTP `/v1/predict` route go through the same
-[`ServingService`](../spikeforge_serve/service.py), so a bundle behaves
+[`ServingService`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py), so a bundle behaves
 identically served or run standalone.
 
 ## Installing a bundle as a module
@@ -90,16 +90,16 @@ target's next input — `mean_logits` (the full readout vector, the common
 case), `predicted_class` (a single scalar), or `one_hot` (sized to the
 target's own `num_classes`). There's no custom mapping expression and no
 fan-in (a node with two incoming edges is refused) — see
-[`spikeforge_serve/pipeline.py`](../spikeforge_serve/pipeline.py) for the
+[`spikeforge_serve/pipeline.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/pipeline.py) for the
 exact rules.
 
 A pipeline is a DAG, not a state machine: nodes run once each, in
 topological order, with no conditional branching and no loops. Running one
 spawns a background worker (mirroring how training runs — see
-[`server/pipeline_service.py`](../server/pipeline_service.py)) that streams
+[`server/pipeline_service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/pipeline_service.py)) that streams
 a `pipeline_node_result` message as each node finishes, so the canvas shows
 live idle → running → done/error status per node. Under the hood it's the
-same [`ServingService`](../spikeforge_serve/service.py) every other
+same [`ServingService`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py) every other
 serving path uses, built on demand from each node's checkpoint via
 `spikeforge.serving.bundle.build` — no install step, no bundle file ever
 touches disk.

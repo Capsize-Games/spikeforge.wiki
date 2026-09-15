@@ -43,7 +43,7 @@ real-time budgets require.
   dataset-specific floor defined at kickoff; the floor is asserted in CI on the
   synthetic fixture.
 - Determinism: repeated runs reproduce the same decision sequence for the same
-  seed and input ([`determinism.py`](spikeforge/tracking/determinism.py:82)).
+  seed and input ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)).
 - Zero hardware: laptop or small CPU container.
 
 ---
@@ -75,17 +75,17 @@ the latency harness is the new machinery.
 ### 3.1 Data
 - **Sources:** a public radar/RF or vibration dataset plus a synthetic
   high-rate generator for CI (paralleling
-  [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Contract:** per-sample normalization stats and channel order are frozen in
   `preprocessing.json` in the bundle; the stream is `[N, D]` at sensor rate,
   streamed sample-by-sample with no lookahead.
 - **Repo fit:** high-rate replay belongs to `spikeforge-io`
-  ([`adapters.py`](spikeforge_io/adapters.py:64), [`replay.py`](spikeforge_io/replay.py:1)).
+  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 3.2 Encoding
 - **Primary coding:** `delta` (per-sample temporal change is the signal) with
   `latency` as the alternative for spike-time-sensitive tasks and `rate` as the
-  baseline. A frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1) pins the
+  baseline. A frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1) pins the
   choice in the bundle.
 - **Input shape:** `[T, B, D]` with `T=1` per call in the streaming path; batch
   only for offline training, so per-step cost is bounded.
@@ -93,18 +93,18 @@ the latency harness is the new machinery.
 ### 3.3 Model
 - **Topology:** `fc_small` (per-step MLP) as the minimal-latency baseline;
   `recurrent_net`/`sequence_mlp` for temporal accuracy when budget allows; a
-  latency-tuned `TopologySpec` ([`spec.py`](spikeforge/topology/spec.py:1)).
+  latency-tuned `TopologySpec` ([`spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1)).
 - **Head:** per-step classifier or score with a decision rule (threshold /
   hysteresis) applied to the carried state.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Task metric (accuracy / AUROC) above the floor; **latency distribution**
   (p50/p99, jitter, throughput) is a first-class result, not an afterthought.
-- Validation: NIR drift and determinism ([`determinism.py`](spikeforge/tracking/determinism.py:82));
-  manifest per run ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+- Validation: NIR drift and determinism ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82));
+  manifest per run ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -114,47 +114,47 @@ the latency harness is the new machinery.
 - `model.spkf` with `manifest.json` (incl. the latency budget), `weights.pt`,
   `encode_config.json`, `preprocessing.json`, `graph.nir.json`,
   checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; per-step state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1). The shared per-step body is
-  the artifact under latency test ([`step.py`](spikeforge/serving/step.py:1)).
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1). The shared per-step body is
+  the artifact under latency test ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Streaming is the primary path; bounded queue depth and backpressure reject
   rather than delay; request timeouts honour the latency budget.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive the stream
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` replays a
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` replays a
   recorded high-rate stream at real time into `/v1/stream`
-  ([`replay.py`](spikeforge_io/replay.py:1)).
+  ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   per-request latency histogram (p50/p99/p999), jitter, queue depth, drop count,
   throughput, spike rate per step.
 - Serving benchmark: p50/p99 latency, throughput at concurrency N, cold start,
   peak memory — wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)); **the tail-latency gate
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)); **the tail-latency gate
   is the whole point of this use case.**
 
 ### 4.6 Compression option
-- Optional pruning ([`pruning.py`](spikeforge/compression/pruning.py:1)) to shrink
+- Optional pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) to shrink
   per-step cost, with weight-only quantization
-  ([`quantize.py`](spikeforge_targets/quantize.py:103)) for edge CPU. Drift is
+  ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)) for edge CPU. Drift is
   recorded; the latency budget is re-checked after compression.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the per-step topology on `reference` and `norse` (and
   `lava_loihi2` if the chain lowers) with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); `estimate: true`,
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); `estimate: true`,
   `available: false` with a reason when an SDK is absent.
 
 ---
@@ -179,7 +179,7 @@ chip-less latency story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1/W2 (released `spikeforge/serving/` + frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3 `spikeforge-serve`;
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3 `spikeforge-serve`;
 PT-W6 observability + serving benchmarks (**the tail-latency gate**); PT-W7 I/O
 adapters. Tracked by umbrella issue #12; reference implementation UC-1 (released
 in spikeforge 0.3.0).

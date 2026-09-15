@@ -71,39 +71,39 @@ flowchart LR
 ### 3.1 Data
 - **Sources:** a public network-intrusion dataset (CIC-IDS-style) for the real
   adapter; a deterministic synthetic generator with injected anomalies for CI,
-  paralleling [`stream_source.py`](spikeforge/streaming/stream_source.py:1).
+  paralleling [`stream_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/stream_source.py#L1).
 - **Contract:** frozen `preprocessing.json` (window `L`, stride 1, channel order,
   train-fitted z-score) stored in the bundle (W2) — identical discipline to UC-1.
 - **Repo fit:** windowing/normalization belongs to `spikeforge-io`
-  ([`windowing.py`](spikeforge_io/windowing.py:1)); MQTT/Kafka adapters are W7.
+  ([`windowing.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/windowing.py#L1)); MQTT/Kafka adapters are W7.
 
 ### 3.2 Encoding
 - **Primary coding:** `delta` over the window (change is the anomaly signal) with
-  `rate` as the baseline; frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1).
+  `rate` as the baseline; frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1).
 - **Input shape:** `[T, B, L, D]` windows, matching
-  [`sequence_presets.py`](spikeforge/topology/sequence_presets.py:1).
+  [`sequence_presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/sequence_presets.py#L1).
 
 ### 3.3 Model
 - **Topology:** the UC-1 `sequence_mlp` trunk (NIR-exportable) as the primary;
   `fc_small` as the tabular baseline. Declared once as a
-  [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Head:** **one-class** score — `1 - max softmax` (UC-1's additive rule) or an
   energy/negative-log-likelihood score — with the threshold set on the **train**
   score distribution (a rule, not a per-test fit). No separate one-class network
   is required for the MVP.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Window AUROC / AUPRC with a false-positive budget; score-distribution plots.
 - **Sparse-runtime cost:** op counts and `estimate: true` energy from
-  [`accounting.py`](spikeforge_targets/energy/accounting.py:1) via the sparse
-  runner ([`sparse_runner.py`](spikeforge_targets/event_runtime/sparse_runner.py:1)).
+  [`accounting.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/energy/accounting.py#L1) via the sparse
+  runner ([`sparse_runner.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/event_runtime/sparse_runner.py#L1)).
 - **Drift:** input-statistic and score-distribution distances; alarm threshold.
 - Validation: NIR drift + determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); manifest per run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); manifest per run
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -113,48 +113,48 @@ flowchart LR
 - `model.spkf` with `manifest.json` (spec, versions, expected metrics, anomaly
   threshold), `weights.pt`, `encode_config.json`, `preprocessing.json`,
   `graph.nir.json`, checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1); the sparse runtime path is
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1); the sparse runtime path is
   reused from the event runtime for cost estimation.
 - Shares the per-step body with the closed loop
-  ([`step.py`](spikeforge/serving/step.py:1)).
+  ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Long-lived per-stream sessions (always-on); bounded batching; concurrency cap;
   auth; stream backpressure; the anomaly threshold is read from the bundle.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs call `predict`/`stream`
-  ([`client.py`](spikeforge_clients/client.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - `spikeforge-io` adapters (MQTT/Kafka/replay) feed the stream
-  ([`adapters.py`](spikeforge_io/adapters.py:64), [`replay.py`](spikeforge_io/replay.py:1)).
+  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   latency histogram, throughput, spike sparsity, anomaly-score distribution,
   alarm count, FP-rate proxy, drift distance.
 - Serving benchmark p50/p99 + throughput, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
 - Unstructured pruning to ~50–70% sparsity via
-  [`pruning.py`](spikeforge/compression/pruning.py:1) plus weight-only
-  quantization ([`quantize.py`](spikeforge_targets/quantize.py:103)); the induced
-  AUROC drift from [`PruningReport`](spikeforge/compression/pruning.py:48) is
+  [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) plus weight-only
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); the induced
+  AUROC drift from [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) is
   recorded, and a regression beyond tolerance refuses the artifact.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the `sequence_mlp` topology on `reference`, `norse`, and
   `lava_loihi2` with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); `estimate: true`,
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); `estimate: true`,
   `available: false` with a reason when an SDK is absent.
 
 ---
@@ -179,7 +179,7 @@ chip-less unsupervised-monitoring story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1 (released `spikeforge/serving/` — this is the W1 use case
-alongside UC-1); PT-W2 (frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1));
+alongside UC-1); PT-W2 (frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1));
 PT-W3 `spikeforge-serve`; PT-W5 compression; PT-W6 observability; PT-W7 I/O
 adapters. Tracked by umbrella issue #12; reference implementation UC-1 (released
 in spikeforge 0.3.0).

@@ -49,15 +49,15 @@ both.
 
 | Asset | Location | Role in roadmap |
 |---|---|---|
-| Spike encoding math | [`SpikeEncoder`](spikeforge/encoding/spike_encoder.py:9) | Phase 2 decoding + Phase 4 bridge |
-| Dataset registry | [`datasets.py`](spikeforge/data/datasets.py:15) | Phase 4 extends to event modality |
-| Sample source | [`SampleSource`](spikeforge/data/sample_source.py:10) | Phases 2, 3 reuse as-is |
-| FC LIF model | [`SpikingNet`](spikeforge/network/spiking_net.py:10) | Phase 1 wraps as `fc_legacy` preset |
-| Training loop | [`TrainingEngine`](spikeforge/training/training_engine.py:24) | Phases 1, 2, 6 extend |
-| Inference payload | [`infer_spikes`](spikeforge/network/inference.py:8) | Phase 2 adds membrane trajectories |
-| WS protocol | [`server/schemas`](server/schemas/server_message.py:8) | Phases 1, 3, 5 add message types |
-| Dashboard | [`client/src/App.tsx`](client/src/App.tsx:17) | Phase 3 expands panels |
-| Device/runtime | [`device.py`](spikeforge/runtime/device.py:126) | Phases 2, 6 extend for perf |
+| Spike encoding math | [`SpikeEncoder`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L9) | Phase 2 decoding + Phase 4 bridge |
+| Dataset registry | [`datasets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/datasets.py#L15) | Phase 4 extends to event modality |
+| Sample source | [`SampleSource`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sample_source.py#L10) | Phases 2, 3 reuse as-is |
+| FC LIF model | [`SpikingNet`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L10) | Phase 1 wraps as `fc_legacy` preset |
+| Training loop | [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L24) | Phases 1, 2, 6 extend |
+| Inference payload | [`infer_spikes`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/inference.py#L8) | Phase 2 adds membrane trajectories |
+| WS protocol | [`server/schemas`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L8) | Phases 1, 3, 5 add message types |
+| Dashboard | [`client/src/App.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/App.tsx#L17) | Phase 3 expands panels |
+| Device/runtime | [`device.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/runtime/device.py#L126) | Phases 2, 6 extend for perf |
 
 ## 4. Phase overview
 
@@ -184,13 +184,13 @@ neuron-state introspection promised by the goal.
   path selected by `ExecutionMode`, not a fork.
 - **Neuron comparison lab:** run the same input through Leaky, Lapicque,
   Synaptic, and Alpha and diff their trajectories.
-- **Encoding introspection and decoding:** reuse [`SpikeEncoder`](spikeforge/encoding/spike_encoder.py:9)
+- **Encoding introspection and decoding:** reuse [`SpikeEncoder`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L9)
   to add rate/latency/delta reconstruction and sparsity reporting alongside
   the existing raster view.
 - **Surrogate-gradient introspection:** selectable surrogate functions with
   the derivative visualised, so training behaviour is inspectable rather than
   opaque.
-- Extend [`infer_spikes`](spikeforge/network/inference.py:8) to carry
+- Extend [`infer_spikes`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/inference.py#L8) to carry
   membrane trajectories without changing existing payload keys.
 
 **Acceptance:** every preset produces a full `U[t]`, `S[t]`, `I[t]`
@@ -379,7 +379,7 @@ an optional integration.
 
 - **Testing:** every phase adds tests in its own area; Phase 0 establishes the
   harness and CI so later phases have somewhere to put them.
-- **Style contract:** all code obeys [`rules.md`](rules.md) — one class per
+- **Style contract:** all code obeys [`rules.md`](https://github.com/Capsize-Games/spikeforge/blob/main/rules.md) — one class per
   file, files under 250 lines, functions under 20 lines, 79-column Python and
   80-column TypeScript, no `noqa`, no `any`, no shims.
 - **Back-compat:** legacy checkpoints, `main.py`, and `main_encodings.py`

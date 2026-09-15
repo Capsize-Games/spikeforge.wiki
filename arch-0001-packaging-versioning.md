@@ -6,7 +6,7 @@
 
 ## Decision
 
-Adopt PEP 621 [`pyproject.toml`](packages/spikeforge/pyproject.toml) as the
+Adopt PEP 621 [`pyproject.toml`](https://github.com/Capsize-Games/spikeforge/blob/main/packages/spikeforge/pyproject.toml) as the
 single packaging authority for **each** distribution, one file per distribution
 under the `packages/` workspace. The monolithic `setup.py` has been retired;
 `tests/test_packaging_profiles.py` now reads the new files.
@@ -49,7 +49,7 @@ table records the pre-split mapping and the delivered end state.
 
 `torch>=2.5`, `torchvision>=0.20`, `snntorch>=1.0`, `matplotlib>=3.8`,
 `Pillow>=10.0`, `numpy>=1.26`, `psutil>=5.9` — exactly the current
-`install_requires` in [`setup.py`](setup.py:40). None of the core-boundary
+`install_requires` in `setup.py`. None of the core-boundary
 forbidden list ([`plans/arch-0001-core-boundary.md`](arch-0001-core-boundary))
 appears here, which is what makes a headless install provable.
 

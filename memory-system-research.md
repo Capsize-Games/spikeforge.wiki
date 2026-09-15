@@ -10,7 +10,7 @@
 
 Spikeforge's existing topologies (`fc_small`, `conv_net`, ...) are trained
 once, end to end, against a fixed set of classes
-([`presets.py`](spikeforge/topology/presets.py:1)). That is the right shape
+([`presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/presets.py#L1)). That is the right shape
 for a static classifier and the wrong shape for a question this track
 asks instead: **can a spiking system learn something new, on the spot,
 from a single example, without a retraining cycle and without disturbing
@@ -23,17 +23,17 @@ local synaptic plasticity and LIF dynamics, not a lookup table.
 
 **What it demonstrates.** `fc_small` is trained on MNIST digits 0-8 only,
 then frozen (`net.requires_grad_(False)` in
-[`frozen_classifier.py`](spikeforge/memory/frozen_classifier.py:34)). A
+[`frozen_classifier.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/frozen_classifier.py#L34)). A
 separate module,
-[`OneShotAssociativeMemory`](spikeforge/memory/one_shot_associative_memory.py:18),
+[`OneShotAssociativeMemory`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/one_shot_associative_memory.py#L18),
 is taught digit 9 from a **single** example: one outer-product Hebbian
-write ([`HebbianSynapse.write`](spikeforge/memory/hebbian_synapse.py:38))
+write ([`HebbianSynapse.write`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/hebbian_synapse.py#L38))
 into a dedicated LIF neuron's incoming weights — no gradient, no
 optimizer step. Recall is ordinary `snn.Leaky` dynamics over that
 synapse's current.
 
 **Result (one real run, not cherry-picked; see
-[`11_held_out_digit_memory.py`](examples/11_held_out_digit_memory.py:1)):**
+[`11_held_out_digit_memory.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/11_held_out_digit_memory.py#L1)):**
 retained accuracy on digits 0-8 held at **~91%** and recall accuracy on
 the held-out 9 landed at **~23-26%** across a gain/threshold sweep (2x-16x
 teach gain, 0.5/1.0 threshold) — well above the 10% ten-class chance
@@ -50,7 +50,7 @@ class-agnostic (metric-learning) objective — the latter is exactly what
 issue #24 explores, deliberately as a separate, harder claim.
 
 **Reused by:** #23 and #24 both reuse
-[`OneShotAssociativeMemory`](spikeforge/memory/one_shot_associative_memory.py:18)
+[`OneShotAssociativeMemory`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/one_shot_associative_memory.py#L18)
 unchanged as their memory readout.
 
 ## 3. Issue #23 — camera-fed room memory pipeline (design only)
@@ -74,9 +74,9 @@ Application #3 from the original scoping issue (#22's issue body): an
 always-on module that spikes on motion/change rather than running full
 perception continuously. **Reuse, do not rebuild:** this is exactly
 UC-3's reference architecture —
-[`use_case_event_camera_vision.md`](plans/use_case_event_camera_vision.md:1)
+[`use_case_event_camera_vision.md`](https://github.com/Capsize-Games/spikeforge/blob/main/plans/use_case_event_camera_vision.md#L1)
 — event-camera ingestion through
-[`spikeforge/events/`](spikeforge/events/event_bridge.py:1) into a
+[`spikeforge/events/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/event_bridge.py#L1) into a
 compact spiking net, already scoped down to `dvs128_gesture`-style
 topologies. The watcher's "class" here is binary (`novelty` /
 `no-novelty`) rather than gesture identity, which only changes the head,
@@ -94,14 +94,14 @@ learning-mechanism stance — the labeler is perception, not memory).
 ### 3.3 Memory (stage 3)
 
 The **unchanged** #22 module,
-[`OneShotAssociativeMemory`](spikeforge/memory/one_shot_associative_memory.py:18).
+[`OneShotAssociativeMemory`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/one_shot_associative_memory.py#L18).
 The open integration question is the input contract: #22 feeds it
 `fc_small`'s hidden-layer spikes
-([`hidden_trace`](spikeforge/memory/lockstep_runner.py:15)); stage 3 here
+([`hidden_trace`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/lockstep_runner.py#L15)); stage 3 here
 needs the labeler's crop turned into a spike pattern of the same shape
 (`[T, H]`) before `teach()`/`step()` can be called unchanged. The
 simplest bridge — rate-code a fixed-size embedding of the crop through
-the existing [`SpikeEncoder`](spikeforge/encoding/spike_encoder.py:8) —
+the existing [`SpikeEncoder`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L8) —
 needs no new code, only a decision on which embedding to rate-code.
 
 ### 3.4 Open questions (unresolved, tracked here rather than guessed at)
@@ -134,17 +134,17 @@ taught; #24 asks whether a spiking embedder's *notion of similarity*
 transfers to characters it never saw any example of, in any class.
 That requires changing the training objective from a fixed N-way
 classifier to episodic metric learning
-([`prototypical_loss`](spikeforge/memory/prototypical.py:26), Snell et
+([`prototypical_loss`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/prototypical.py#L26), Snell et
 al.'s Prototypical Networks, adapted to spiking readouts): `fc_small`'s
 final layer is repurposed as an embedding
-([`episodic_trainer.py`](spikeforge/memory/episodic_trainer.py:17)),
+([`episodic_trainer.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/episodic_trainer.py#L17)),
 trained so same-class rate-coded spike patterns land close together and
 different classes land apart, over randomly sampled N-way K-shot
 episodes
-([`episode_sampler.py`](spikeforge/memory/episode_sampler.py:1)). The
+([`episode_sampler.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/episode_sampler.py#L1)). The
 frozen embedder's output spikes then feed #22's unchanged
 `OneShotAssociativeMemory` via
-[`embedding_readout.py`](spikeforge/memory/embedding_readout.py:1) —
+[`embedding_readout.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/embedding_readout.py#L1) —
 one memory neuron per class in a held-out evaluation episode, taught
 from a single example.
 
@@ -189,7 +189,7 @@ anything stronger: matching eval shot count to training shot count
 `hidden`/`embed_dim`, and more training episodes per unit of eval
 diversity rather than raw episode count.
 
-**Reproduce:** [`examples/12_few_shot_character_generalization.py`](examples/12_few_shot_character_generalization.py:1).
+**Reproduce:** [`examples/12_few_shot_character_generalization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/12_few_shot_character_generalization.py#L1).
 
 ## 5. Issue #26 — Relational Reversal Task falsification attempt (shipped)
 
@@ -197,7 +197,7 @@ Tracked separately from the architecture roadmap above — this tests a
 philosophical claim (the Consciousness Gradient paper's A3 axiom:
 intelligence is downstream of consciousness), not a memory-system
 feature, and lives in its own
-[`spikeforge/rrt/`](spikeforge/rrt/__init__.py:1) package rather than
+[`spikeforge/rrt/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/__init__.py#L1) package rather than
 under `spikeforge.memory`, per the issue's own open question about
 where a generic architecture-comparison harness belongs.
 
@@ -205,15 +205,15 @@ where a generic architecture-comparison harness belongs.
 
 A fresh, abstract 3-entity task, not tied to #22/#24's vision datasets:
 a transitive dominance hierarchy
-([`hierarchy_outcome`](spikeforge/rrt/relation.py:23)) reversed into the
+([`hierarchy_outcome`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/relation.py#L23)) reversed into the
 minimal non-transitive 3-cycle that flips only the top-vs-bottom edge
-([`cycle_outcome`](spikeforge/rrt/relation.py:29)). The falsification
+([`cycle_outcome`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/relation.py#L29)). The falsification
 candidate
-([`build_frozen_predictor`](spikeforge/rrt/context_model.py:35)) is
+([`build_frozen_predictor`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/context_model.py#L35)) is
 meta-trained once via backprop across many randomly permuted hierarchy
 sessions, then permanently frozen (`requires_grad_(False)`); its only
 test-time adaptation channel is
-[`trial_features`](spikeforge/rrt/trial_features.py:56) recomputing a
+[`trial_features`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/trial_features.py#L56) recomputing a
 slot-invariant win-count summary from the session's growing history — a
 legitimate instance of the paper's own named "strongest challenger"
 category (meta-learning / synthetic-data-loop architectures conditioning
@@ -232,7 +232,7 @@ took training accuracy to 80-94% within a few hundred episodes. Recorded
 here because it is exactly the kind of silent, plausible-looking bug
 that would have produced a false "no adaptation" reading if it had gone
 unnoticed — the fix was verified with a training-curve check
-([`examples/13_relational_reversal_task.py`](examples/13_relational_reversal_task.py:1)'s
+([`examples/13_relational_reversal_task.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/13_relational_reversal_task.py#L1)'s
 underlying module) before trusting any downstream RRT number.
 
 ### 5.2 Results (real runs, 100 sessions each; both real, not cherry-picked)
@@ -284,7 +284,7 @@ still within the paper's own named challenger category, but a
 issue's open question about trying it) would be a fairer, harder test
 of the same claim and is the natural next step, not yet attempted.
 
-**Reproduce:** [`examples/13_relational_reversal_task.py`](examples/13_relational_reversal_task.py:1)
+**Reproduce:** [`examples/13_relational_reversal_task.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/13_relational_reversal_task.py#L1)
 (pass `post_trials=150` for the longer-window numbers above).
 
 ### 5.3 Phase 2

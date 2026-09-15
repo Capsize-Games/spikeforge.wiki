@@ -31,13 +31,13 @@ Norse is recommended first because it is pip-installable, pure PyTorch, and
 shares the torch stack, so it exercises the whole compile-run-drift pipeline
 with minimal new machinery. It also needs exactly one substitution
 (`IF` → `beta=0` `LIF`) that is **already declared**
-([`catalog.py`](spikeforge_targets/catalog.py:141)), making it the natural
+([`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L141)), making it the natural
 first *executed* substitution.
 
 ### 1.2 First hardware path — Lava / Loihi 2
 
 Lava is chosen as the first hardware path because its declared substitution
-(`AvgPool2d` → `SumPool2d`, [`catalog.py`](spikeforge_targets/catalog.py:87))
+(`AvgPool2d` → `SumPool2d`, [`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L87))
 is a clean, well-understood rewrite, and the SDK is pip-installable (if not
 trivially so). It ships executable-when-present and reports unavailable
 otherwise.
@@ -48,26 +48,26 @@ otherwise.
 
 | Capability | Current reality | Anchor |
 |---|---|---|
-| Target registry | Six entries, one available | [`registry.py`](spikeforge_targets/registry.py:14), [`catalog.py`](spikeforge_targets/catalog.py:145) |
-| Availability probe | Isolated module import | [`probe.py`](spikeforge_targets/probe.py:23) |
-| Capability matrix | Classifies supported/substituted/unsupported | [`capability_matrix.py`](spikeforge_targets/capability_matrix.py:13) |
-| Substitution record | Declared `primitive -> substitute` | [`substitution.py`](spikeforge_targets/substitution.py:6), [`target_spec.py`](spikeforge_targets/target_spec.py:35) |
-| Deployment report | `deployable` is a capability flag | [`report.py`](spikeforge_targets/report.py:56) |
-| NIR serialization | save/load graph | [`serialization.py`](spikeforge/nir_bridge/serialization.py) |
-| Reference interpreter | Runs emitted primitives independently | [`interpreter.py`](spikeforge/nir_bridge/interpreter.py:50) |
+| Target registry | Six entries, one available | [`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/registry.py#L14), [`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L145) |
+| Availability probe | Isolated module import | [`probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py#L23) |
+| Capability matrix | Classifies supported/substituted/unsupported | [`capability_matrix.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/capability_matrix.py#L13) |
+| Substitution record | Declared `primitive -> substitute` | [`substitution.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/substitution.py#L6), [`target_spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/target_spec.py#L35) |
+| Deployment report | `deployable` is a capability flag | [`report.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/report.py#L56) |
+| NIR serialization | save/load graph | [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py) |
+| Reference interpreter | Runs emitted primitives independently | [`interpreter.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/interpreter.py#L50) |
 | Compile/run a backend | None | n/a |
 | Substitution execution | None | n/a |
-| Backend trajectory compare | Only snnTorch vs NIR | [`validator.py`](spikeforge/nir_bridge/validator.py) |
+| Backend trajectory compare | Only snnTorch vs NIR | [`validator.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/validator.py) |
 
 ### 2.1 Invariants that must not break
 
 - `reference` stays available unconditionally
-  ([`catalog.py`](spikeforge_targets/catalog.py:61)); its report shape is
-  unchanged ([`report.py`](spikeforge_targets/report.py:76)).
+  ([`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L61)); its report shape is
+  unchanged ([`report.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/report.py#L76)).
 - Existing `deployment_report` payload keys and the `deployment_report` /
   `target_list` messages stay additive
-  ([`server_message.py`](server/schemas/server_message.py:11),
-  [`target_handlers.py`](server/target_handlers.py:76)).
+  ([`server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L11),
+  [`target_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/target_handlers.py#L76)).
 - The declared `substitutions` mapping remains the source of truth for *which*
   rewrites apply; execution only consumes it.
 - No backend import escapes its isolated module; a missing SDK is reported,
@@ -79,7 +79,7 @@ otherwise.
 ## 3. Substitution executor
 
 The executor applies a target's **declared** substitutions
-([`TargetSpec.substitutions`](spikeforge_targets/target_spec.py:35)) to
+([`TargetSpec.substitutions`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/target_spec.py#L35)) to
 produce a target-ready graph, reports what changed, and re-validates drift.
 
 ### 3.1 Module layout
@@ -103,7 +103,7 @@ Each rule is a small pure function `(node, meta) -> (nodes, edges)` so a rule
 that expands one node into several (AvgPool) and a rule that is one-for-one
 (IF) share one interface. A primitive with **no** substitution stays
 `unsupported` and is surfaced as `unfixable`, never dropped
-([`capability_matrix.py`](spikeforge_targets/capability_matrix.py:29)).
+([`capability_matrix.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/capability_matrix.py#L29)).
 
 ### 3.3 Rewrite report and drift
 
@@ -121,9 +121,9 @@ that expands one node into several (AvgPool) and a rule that is one-for-one
 
 After rewriting, the executor runs a **drift check**: the rewritten graph is
 executed by the reference interpreter
-([`NirInterpreter`](spikeforge/nir_bridge/interpreter.py:50)) on the same
+([`NirInterpreter`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/interpreter.py#L50)) on the same
 fixture and compared to the pre-rewrite execution using the existing drift
-machinery ([`drift.py`](spikeforge/nir_bridge/drift.py)). The report
+machinery ([`drift.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/drift.py)). The report
 includes the drift and whether it is within tolerance, so a lossy substitution
 (e.g. the AvgPool window edge case) is quantified rather than hidden.
 
@@ -146,8 +146,8 @@ spikeforge_targets/backends/
 ```
 
 `api.py` is the single module that imports a backend SDK, mirroring
-[`probe.py`](spikeforge_targets/probe.py:1) and
-[`nir_bridge/api.py`](spikeforge/nir_bridge/api.py:1). It exposes
+[`probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py#L1) and
+[`nir_bridge/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py#L1). It exposes
 `module_available(name)` and version strings; nothing else imports a backend.
 
 ### 4.2 Backend protocol
@@ -160,7 +160,7 @@ class Backend(Protocol):
 ```
 
 `BackendResult` carries `readout`, per-stage `spikes`/`membranes` in the same
-shape as [`InterpreterResult`](spikeforge/nir_bridge/interpreter_result.py),
+shape as [`InterpreterResult`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/interpreter_result.py),
 a `status` in `{ok, unavailable, error}` with an honest `notes` list, and the
 `rewritten` report when a substitution preceded compilation.
 
@@ -189,7 +189,7 @@ Compiles the target-ready NIR graph into a Norse module set (`norse.LIF`,
 and returns a `BackendResult`. The `IF`→`beta=0` rewrite makes `norse.LIF`
 numerically reproduce `nir.IF`, so the comparison to the reference interpreter
 should be within tolerance. Unsupported-by-Norse nodes (`CubaLIF`, `Delay` per
-[`catalog.py`](spikeforge_targets/catalog.py:139)) are reported
+[`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L139)) are reported
 `unfixable`, and `run` is refused for a graph containing them.
 
 ### 4.5 Lava backend
@@ -213,13 +213,13 @@ report states which path ran (honesty rule).
 
 The existing `deployment_report` still returns the capability view; `deploy_run`
 adds the *executed* view. Routed via
-[`protocol_handlers.py`](server/protocol_handlers.py:19) to a new
+[`protocol_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/protocol_handlers.py#L19) to a new
 `server/backend_handlers.py` and `server/backend_payloads.py`, following
-[`target_handlers.py`](server/target_handlers.py:1).
+[`target_handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/target_handlers.py#L1).
 
 ### 5.2 CLI
 
-Extended in [`target_cli.py`](spikeforge/cli/target_cli.py:166):
+Extended in [`target_cli.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/cli/target_cli.py#L164):
 
 ```
 spikeforge-targets rewrite --topology conv_net --target norse      # rewrite report + drift
@@ -228,15 +228,15 @@ spikeforge-targets run     --topology conv_net --target norse      # compile + r
 
 Both print JSON; `run` exits non-zero unless `status == "ok"` and the compare
 is within tolerance, so it is a CI gate (same convention as
-[`deploy_exit`](spikeforge/cli/target_cli.py:86)).
+[`deploy_exit`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/cli/target_cli.py#L80)).
 
 ### 5.3 Client
 
-[`BackendRunPanel.tsx`](client/src/components/BackendRunPanel.tsx) renders the
+[`BackendRunPanel.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/BackendRunPanel.tsx) renders the
 backend status, the rewrite report (applied/skipped/unfixable), the drift, and
 the reference comparison, reusing
-[`DeploymentReportView.tsx`](client/src/components/DeploymentReportView.tsx)
-styling and [`DeploymentBuckets.tsx`](client/src/components/DeploymentBuckets.tsx).
+[`DeploymentReportView.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/DeploymentReportView.tsx)
+styling and [`DeploymentBuckets.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/DeploymentBuckets.tsx).
 
 ---
 
@@ -281,7 +281,7 @@ styling and [`DeploymentBuckets.tsx`](client/src/components/DeploymentBuckets.ts
 ## 7. Risks and deferred items
 
 - **SDK API drift:** isolated in `backends/api.py`; each backend's `compile`
-  begins with a probe, mirroring [`api.py`](spikeforge/nir_bridge/api.py:1).
+  begins with a probe, mirroring [`api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py#L1).
 - **Lava build weight:** `lava-nc` is heavy and platform-sensitive — it stays an
   optional extra and the reference/Norse paths remain the always-available
   fallback.

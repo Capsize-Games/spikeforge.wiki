@@ -42,7 +42,7 @@ is the model, not an approximation of one.
   10^4 steps) within a time/memory budget on HPC/GPU.
 - Reproducibility: identical `TopologySpec` + seed + parameters reproduce the same
   trajectory (bit-exact on the CPU fixture; deterministic where enforced on GPU);
-  every run writes a manifest ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  every run writes a manifest ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 - Interop: the circuit round-trips through NIR and geometry; no measured power
   claim (`estimate: true`).
 
@@ -74,12 +74,12 @@ reproducible snapshot rather than a serving endpoint, though the same
 ### 3.1 Model definition and data
 - **Sources:** declarative circuit definitions (`TopologySpec`) plus recorded or
   synthetic input drives; a deterministic synthetic drive generator for CI
-  (paralleling [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  (paralleling [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Neurons:** biophysical parameters via the neuron registry
-  ([`registry.py`](spikeforge/neurons/registry.py:1),
-  [`lapicque.py`](spikeforge/neurons/lapicque.py:1),
-  [`leaky.py`](spikeforge/neurons/leaky.py:1),
-  [`synaptic.py`](spikeforge/neurons/synaptic.py:1)); a registry entry declares
+  ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/neurons/registry.py#L1),
+  [`lapicque.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/neurons/lapicque.py#L1),
+  [`leaky.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/neurons/leaky.py#L1),
+  [`synaptic.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/neurons/synaptic.py#L1)); a registry entry declares
   its dynamics and its NIR mapping.
 - **Contract:** the full parameter set (neuron params, synaptic weights/delays,
   connectivity, drive spec) is frozen into a bundle/manifest so a run is
@@ -88,32 +88,32 @@ reproducible snapshot rather than a serving endpoint, though the same
 ### 3.2 Encoding
 - **Coding:** the drive is encoded with `rate`/`latency`/`delta` as appropriate
   to the hypothesis; the frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1) is recorded so a replayed
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1) is recorded so a replayed
   drive is identical to the training/simulation drive.
 - **Input shape:** `[T, B, …]`, matching the simulator's temporal contract.
 
 ### 3.3 Dynamics and training
 - **Topology:** composed with
-  [`builder.py`](spikeforge/topology/builder.py:1) and declared as a
-  [`TopologySpec`](spikeforge/topology/spec.py:1); stage kinds from
-  [`kinds.py`](spikeforge/topology/kinds.py:1).
+  [`builder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/builder.py#L1) and declared as a
+  [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1); stage kinds from
+  [`kinds.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/kinds.py#L1).
 - **Execution:** the closed-loop simulator
-  ([`execution.py`](spikeforge/simulator/execution.py:1)) drives the run; the
-  shared per-step body ([`step.py`](spikeforge/serving/step.py:1)) lets the same
+  ([`execution.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/execution.py#L1)) drives the run; the
+  shared per-step body ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)) lets the same
   circuit be replayed statefully. Where learning is in scope, reuse
-  [`TrainingEngine`](spikeforge/training/training_engine.py:1) with surrogate
+  [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1) with surrogate
   gradients; checkpoint via
-  [`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75).
+  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75).
 
 ### 3.4 Evaluation
 - **Fidelity:** compare trajectories to a reference trace (analytical or
   published) with a configured tolerance; report per-quantity error.
 - **Reproducibility:** `bit_exactness_check` on the CPU fixture; a determinism
-  report ([`determinism.py`](spikeforge/tracking/determinism.py:82)) else.
+  report ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)) else.
 - **Interop:** NIR round-trip and geometry validation
-  ([`serialization.py`](spikeforge/nir_bridge/serialization.py:52),
-  [`image_size.py`](spikeforge/data/image_size.py:1)).
-- Manifest per run ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52),
+  [`image_size.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/image_size.py#L1)).
+- Manifest per run ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -123,13 +123,13 @@ reproducible snapshot rather than a serving endpoint, though the same
 - `model.spkf` with `manifest.json` (spec, versions, **neuron parameters**,
   expected metrics), `weights.pt` (synapses), `encode_config.json`,
   `preprocessing.json` (drive spec), `graph.nir.json`, checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful replay
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame)`,
   `.run_stream(frames)` replay a recorded drive exactly, with state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1) — useful for re-running a
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1) — useful for re-running a
   published experiment from its artifact.
 
 ### 4.3 Long-run harness and service
@@ -137,28 +137,28 @@ reproducible snapshot rather than a serving endpoint, though the same
   with checkpointing of long runs; progress and cost are recorded.
 - Optional: `spikeforge-serve` exposes `/v1/predict` and `/v1/bundle` for
   artifact introspection and drive replay
-  ([`app.py`](spikeforge_serve/app.py:1)); this is not the primary surface.
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1)); this is not the primary surface.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs introspect the served bundle
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` replays
-  recorded drives ([`replay.py`](spikeforge_io/replay.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` replays
+  recorded drives ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Run telemetry
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   steps/s, neurons, spike rate, memory, per-stage sparsity; long-run cost is
   recorded with `estimate: true` for energy.
 
 ### 4.6 Compression option
 - Optional pruning/sparsity experiments via
-  [`pruning.py`](spikeforge/compression/pruning.py:1) to study how structural
+  [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) to study how structural
   sparsity changes circuit dynamics — reported as a scientific result, not a
   deployment claim.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy a small representative circuit on `reference`, `norse`, and
   `lava_loihi2` with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); `estimate: true`,
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); `estimate: true`,
   `available: false` with a reason when an SDK is absent. This is the
   cross-tool interoperability check, not a device measurement.
 
@@ -184,7 +184,7 @@ reproducible-simulation story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1 (released `spikeforge/serving/` stateful runtime + bundle);
-PT-W2 (frozen [`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W6
+PT-W2 (frozen [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W6
 observability; PT-W7 registry governance/lineage. Tracked by umbrella issue #12;
 reference implementation UC-1 (released in spikeforge 0.3.0).
 

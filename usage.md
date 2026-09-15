@@ -29,7 +29,7 @@ restarts.
 
 > Port 8877 was chosen to avoid clashing with other apps (e.g., 8000 is
 > commonly used by other dev servers). To change it, edit the
-> `ports:` mapping in [`docker-compose.yml`](../docker-compose.yml).
+> `ports:` mapping in [`docker-compose.yml`](https://github.com/Capsize-Games/spikeforge/blob/main/docker-compose.yml).
 
 ### Access control & rate limiting
 
@@ -87,7 +87,7 @@ docker compose build --build-arg TORCH_INDEX_URL=https://download.pytorch.org/wh
 
 The default `docker compose up --build` is unchanged: it builds the CUDA
 image and serves the dashboard on port 8877. Two opt-in
-[profiles](../docker-compose.yml) select explicit builds of the same service —
+[profiles](https://github.com/Capsize-Games/spikeforge/blob/main/docker-compose.yml) select explicit builds of the same service —
 neither is started by a plain `up`:
 
 ```bash
@@ -132,8 +132,8 @@ Open the printed `http://localhost:5173` URL. Pick a coding type (rate,
 latency, delta, or random), tune parameters, then hit **Apply & Run** to
 stream spike frames into the raster and image panels in real time. The Vite
 dev server proxies `/ws` to the FastAPI server on port 8877 (see
-[`client/vite.config.ts`](../client/vite.config.ts) and
-[`server/__main__.py`](../server/__main__.py)).
+[`client/vite.config.ts`](https://github.com/Capsize-Games/spikeforge/blob/main/client/vite.config.ts) and
+[`server/__main__.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/__main__.py)).
 
 ### Deploy the dashboard to Hetzner
 

@@ -4,7 +4,7 @@ The first fully scoped production use case: a continuous numeric stream
 (vibration, machine telemetry, grid/sensor channels) delivered as windows,
 classified or scored for anomalies per window, on CPU with no neuromorphic
 hardware. This page documents the **MVP (P0–P4)** delivered by
-[`spikeforge/streaming/`](../spikeforge/streaming/__init__.py:1) against the
+[`spikeforge/streaming/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/__init__.py#L1) against the
 design in
 [`plans/use_case_streaming_timeseries.md`](use-case-streaming-timeseries).
 
@@ -12,12 +12,12 @@ design in
 
 | Phase | Deliverable | Where |
 |---|---|---|
-| P0 | Frozen windowing + z-score contract | [`window_spec.py`](../spikeforge/streaming/window_spec.py:1) |
-| P0 | Window → spike encode (delta primary, rate fallback) | [`encoding.py`](../spikeforge/streaming/encoding.py:1) |
-| P1 | Deterministic synthetic stream + labels + splits | [`stream_source.py`](../spikeforge/streaming/stream_source.py:1) |
-| P2 | `sequence_mlp` CPU training recipe | [`recipe.py`](../spikeforge/streaming/recipe.py:1) |
-| P3 | Class metrics + one-class anomaly score + threshold rule | [`recipe.py`](../spikeforge/streaming/recipe.py:1) |
-| P4 | `.spkf` bundle, session, and serving parity | [`serving.py`](../spikeforge/streaming/serving.py:1) |
+| P0 | Frozen windowing + z-score contract | [`window_spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/window_spec.py#L1) |
+| P0 | Window → spike encode (delta primary, rate fallback) | [`encoding.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/encoding.py#L1) |
+| P1 | Deterministic synthetic stream + labels + splits | [`stream_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/stream_source.py#L1) |
+| P2 | `sequence_mlp` CPU training recipe | [`recipe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/recipe.py#L1) |
+| P3 | Class metrics + one-class anomaly score + threshold rule | [`recipe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/recipe.py#L1) |
+| P4 | `.spkf` bundle, session, and serving parity | [`serving.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/serving.py#L1) |
 
 **Deferred (not MVP):** P5 (a `/metrics` latency gate and serving benchmark)
 and P6 (container, promotion/rollback, drift monitor). The serving *endpoints*
@@ -26,16 +26,16 @@ themselves are PT-W3's `spikeforge-serve`; UC-1 reuses them.
 ## P0 — windowing and the frozen encode contract
 
 A stream `[N, D]` becomes fixed-shape windows with a frozen
-[`WindowSpec`](../spikeforge/streaming/window_spec.py:1) that pins the window
+[`WindowSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/window_spec.py#L1) that pins the window
 `length`, `stride`, channel order, and the **train-fitted** per-channel
 mean/std. Validation and test windows are normalised with the train
 statistics, and the same spec is stored in the bundle's `preprocessing.json`,
 so a served window can never be normalised differently from a training one.
 
 Windows are encoded by the one
-[`encode_windows`](../spikeforge/streaming/encoding.py:1) call site, which
+[`encode_windows`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/encoding.py#L1) call site, which
 resolves the shared
-[`EncodeSpec`](../spikeforge/serving/encode_spec.py:1) and dispatches through
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1) and dispatches through
 the core `SpikeEncoder`, reshaping its flat code to `[T, B, L, D]`. `delta`
 coding is deterministic and is the primary contract; `rate` is the fallback.
 The optional `delta_over_window` transform differences the window along its
@@ -44,7 +44,7 @@ spike train carries.
 
 ## P1 — deterministic synthetic dataset
 
-[`generate_stream`](../spikeforge/streaming/stream_source.py:1) stitches
+[`generate_stream`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/stream_source.py#L1) stitches
 class-labelled segments of smooth multi-channel waveforms, injects transient
 and level-shift anomalies, and windows the stream. The class of segment `i` is
 `i % classes`, labels are a window's centre class, and the anomaly flag is
@@ -56,7 +56,7 @@ only, so no test information leaks. Everything is seeded: the same
 ## P2/P3 — training, evaluation, anomaly head
 
 The recipe trains the NIR-mappable `sequence_mlp` trunk on windowed spikes
-with the shared [`run`](../spikeforge/simulator/runner.py:1) temporal loop and
+with the shared [`run`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/runner.py#L1) temporal loop and
 surrogate-gradient cross-entropy — CPU only, deterministic, seconds to run.
 Evaluation reports class accuracy, macro-F1, balanced accuracy, per-class
 recall, and the additive one-class anomaly score `1 - max softmax` whose
@@ -66,11 +66,11 @@ statistic; no scikit-learn dependency is used.
 
 ## P4 — bundle, serving, and parity
 
-[`save_checkpoint`](../spikeforge/streaming/serving.py:1) records the topology
+[`save_checkpoint`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/streaming/serving.py#L1) records the topology
 spec, the encode spec, and the windowing contract; `build_bundle` freezes both
 into a `.spkf`. `predict_batch` runs the whole batch through `run`, while
 `stream_logits` drives a stateful
-[`InferenceSession`](../spikeforge/serving/session.py:1) one timestep at a
+[`InferenceSession`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/session.py#L1) one timestep at a
 time. Because both paths share the same per-step body, the streaming readout
 equals the closed-loop batch reference **exactly** (`max_abs_diff == 0.0` in
 the example) — parity by construction, not by tolerance. `spikeforge-serve`

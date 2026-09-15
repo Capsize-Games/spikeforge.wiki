@@ -11,7 +11,7 @@ wake word, keyword, or audio event — on CPU/edge with **no neuromorphic chip**
 
 **What it demonstrates.** The SNN as an always-on, event-sparse temporal front
 end: audio is framed into features, encoded with temporal coding, and scored
-incrementally through a stateful [`InferenceSession`](spikeforge/serving/session.py:1),
+incrementally through a stateful [`InferenceSession`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/session.py#L1),
 with per-window latency and a false-accept budget on conventional hardware.
 
 Design/spec only. Every claim about current code is grounded in a file/line
@@ -78,7 +78,7 @@ released W1/W2/W3 machinery and adds only the audio front end.
 - **Sources:** Google Speech Commands v2 (public, 12-keyword subset, 1 s clips)
   for the real adapter; a deterministic synthetic generator of class-labelled
   chirps/tones/noise for CI, paralleling
-  [`sequence_source.py`](spikeforge/data/sequence_source.py:1).
+  [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1).
 - **Front end:** 16 kHz mono → 25 ms frame / 10 ms hop → 40-bin log-mel (or MFCC)
   → window of `L=49` frames (≈ 0.5 s), stride 1 for streaming, per-feature
   z-score fitted on train only.
@@ -86,37 +86,37 @@ released W1/W2/W3 machinery and adds only the audio front end.
   filterbank hash, window `L`, stride, feature order, normalization stats) is
   stored in the bundle (W2), preventing train/serve skew.
 - **Repo fit:** windowing/normalization belongs to `spikeforge-io`
-  ([`windowing.py`](spikeforge_io/windowing.py:1)); an audio source adapter lands
-  beside the existing adapters ([`adapters.py`](spikeforge_io/adapters.py:64)).
+  ([`windowing.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/windowing.py#L1)); an audio source adapter lands
+  beside the existing adapters ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64)).
 
 ### 3.2 Encoding
 - **Primary coding:** `latency` (time-to-first-spike carries feature salience,
   preserving intra-window temporal order), with `delta` over the window as the
   streaming-change alternative and `rate` as the baseline.
 - **Input shape:** `[T, B, L, D]` feature windows, matching the sequence presets
-  ([`sequence_presets.py`](spikeforge/topology/sequence_presets.py:1)).
+  ([`sequence_presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/sequence_presets.py#L1)).
 - **Deliverable:** the one `spikeforge.serving.preprocess.encode(sample, spec)`
   call site backed by a frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1) (`CODINGS` includes
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1) (`CODINGS` includes
   `latency`, `delta`, `rate`).
 
 ### 3.3 Model
 - **Topology:** `fc_small` over the flattened window as the CPU-latency baseline;
   `sequence_mlp` over `[T, B, L, D]` as the primary for temporal fidelity.
-  Declared once as a [`TopologySpec`](spikeforge/topology/spec.py:1).
+  Declared once as a [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Head:** softmax classifier over the closed keyword set; a **wake-word**
   variant is a binary head over `{wake, not-wake}` reusing the same trunk.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Accuracy / macro-F1 / per-keyword recall; confusion matrix.
 - Wake-word: ROC/PR and **false-accepts per hour** at the chosen threshold; the
   threshold is picked on the **validation** split, never refit on test.
 - Validation: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); a reproducibility
-  manifest is written per run ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); a reproducibility
+  manifest is written per run ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -127,49 +127,49 @@ released W1/W2/W3 machinery and adds only the audio front end.
   map), `weights.pt`, `encode_config.json`, `preprocessing.json` (mel spec +
   stats), `graph.nir.json`, checksums/signature. Built from a checkpoint plus the
   frozen encode/preprocessing specs.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; carried state via a
-  [`StateTree`](spikeforge/serving/state_tree.py:1).
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1).
 - Shares the per-step body with the closed loop, so streaming and batch cannot
-  diverge ([`step.py`](spikeforge/serving/step.py:1)).
+  diverge ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve` endpoints: `POST /v1/predict`, `POST /v1/reset`,
   `GET|WS /v1/stream`, `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Per-mic session ids; bounded batching; concurrency cap; auth token; stream
   backpressure. One keyword model per process by default.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` Python/TS/CLI SDKs call `predict`/`stream`
-  ([`client.py`](spikeforge_clients/client.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - A `spikeforge-io` audio adapter replays recorded WAV into `/v1/stream`
-  ([`adapters.py`](spikeforge_io/adapters.py:64), [`replay.py`](spikeforge_io/replay.py:1)).
+  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
 - Prometheus over the metrics registry
-  ([`registry.py`](spikeforge/observability/registry.py:1)): request latency
+  ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)): request latency
   histogram, throughput, queue depth, spike rate/sparsity per stage,
   wake-word score distribution, false-accept counter.
 - Serving benchmark: p50/p99, throughput at concurrency N, cold start, peak
   memory, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
 - Optional unstructured pruning to ~50% sparsity via
-  [`pruning.py`](spikeforge/compression/pruning.py:1) plus weight-only
-  quantization ([`quantize.py`](spikeforge_targets/quantize.py:103)); the
-  [`PruningReport`](spikeforge/compression/pruning.py:48) drift is recorded in the
+  [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) plus weight-only
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); the
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) drift is recorded in the
   bundle. Weight-only stays the default when the edge profile is not requested.
 
 ### 4.7 Test-deploy matrix row
 - One linear topology test-deployed on `reference`, `norse`, and `lava_loihi2`
   (CPU emulator) with a parity report from
-  [`test_deploy.py`](spikeforge_targets/test_deploy.py:1); all runs stay
+  [`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1); all runs stay
   `estimate: true` and a missing SDK reports `available: false` with a reason.
 
 ---
@@ -194,7 +194,7 @@ chip-less always-on audio story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1/W2 (released: `spikeforge/serving/`, frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3 `spikeforge-serve`;
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3 `spikeforge-serve`;
 PT-W5 compression/quantization; PT-W6 observability + serving benchmarks; PT-W7
 I/O adapters. Tracked by umbrella issue #12; reference implementation UC-1
 (released in spikeforge 0.3.0).

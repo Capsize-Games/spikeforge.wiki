@@ -118,7 +118,7 @@ The verified facts govern:
 1. **Server is not a separate distribution today.** `plans/repo_topology_plan.md`
    §1.2 labels `server/` "`web` extra (separate dist today)". Verified: there is
    no separate distribution; `find_packages(exclude=("tests", "tests.*"))` in
-   [`setup.py`](setup.py:37) packages `server/` into `spikeforge`. Phase 1
+   `setup.py` packages `server/` into `spikeforge`. Phase 1
    makes the separation real.
 2. **Test-file counts.** `plans/repo_topology_plan.md` §2 states 105 test files
    with "208 reference `spikeforge`" and "the 17 server tests". Verified:
@@ -126,7 +126,7 @@ The verified facts govern:
    `server`. The "17" is the number of test *files* touching `server/`, not a
    pass count.
 3. **CI job count.** `plans/repo_topology_plan.md` §5 says "Today's five jobs".
-   Verified: [`.github/workflows/ci.yml`](.github/workflows/ci.yml:13) defines
+   Verified: [`.github/workflows/ci.yml`](https://github.com/Capsize-Games/spikeforge/blob/main/.github/workflows/ci.yml#L13) defines
    **six** jobs — `lint`, `test` (py3.10–3.13), `extras`, `blocked-deps`,
    `docs`, `client`.
 

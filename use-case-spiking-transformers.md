@@ -12,7 +12,7 @@ exportable spiking attention primitive** — with **no neuromorphic chip**.
 
 **What it demonstrates.** The research frontier: spiking attention today is
 `sequence_attn` — **simulation-only**, with export refused via a typed
-`UnsupportedStageError` ([`stages_unmappable.py`](spikeforge/nir_bridge/stages_unmappable.py:1)).
+`UnsupportedStageError` ([`stages_unmappable.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/stages_unmappable.py#L1)).
 This use case turns that honest boundary into an explicit, testable contract and a
 long-sequence efficiency benchmark.
 
@@ -76,7 +76,7 @@ flowchart LR
 - **Sources:** a long-sequence benchmark task (e.g. a character/word-level
   sequence corpus or a long time-series set) plus a deterministic synthetic
   long-sequence generator for CI (paralleling
-  [`sequence_source.py`](spikeforge/data/sequence_source.py:1)).
+  [`sequence_source.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/sequence_source.py#L1)).
 - **Contract:** tokenization/windowing and normalization frozen in
   `preprocessing.json` in the bundle; sequence length `T` is a first-class,
   reported parameter.
@@ -84,23 +84,23 @@ flowchart LR
 ### 3.2 Encoding
 - **Primary coding:** `rate` over the token window as the robust baseline, with
   `delta` as the streaming alternative; frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1).
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1).
 - **Input shape:** `[T, B, D]` (or `[T, B, L, D]`), matching the sequence presets
-  ([`sequence_presets.py`](spikeforge/topology/sequence_presets.py:1)) and the
-  attention stages ([`attention.py`](spikeforge/topology/attention.py:1),
-  [`multihead_attention.py`](spikeforge/topology/multihead_attention.py:1)).
+  ([`sequence_presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/sequence_presets.py#L1)) and the
+  attention stages ([`attention.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/attention.py#L1),
+  [`multihead_attention.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/multihead_attention.py#L1)).
 
 ### 3.3 Model
 - **Topology:** `sequence_attn` (simulation-only) as the primary research model;
   `sequence_mlp` as the exportable control. Declared once as a
-  [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Head:** sequence classifier or next-token head.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, AMP/BPTT scale-ups, checkpointing
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 - **Export contract (new deliverable):** define the primitive set an attention
   stage must use to be NIR-mappable, so
-  [`stages_unmappable.py`](spikeforge/nir_bridge/stages_unmappable.py:1) refuses
+  [`stages_unmappable.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/stages_unmappable.py#L1) refuses
   only what is genuinely unmappable and the contract is documented and tested.
 
 ### 3.4 Evaluation
@@ -110,8 +110,8 @@ flowchart LR
   `sequence_attn` model raises a typed `UnsupportedStageError` naming the stage —
   both asserted by test.
 - Validation: NIR drift (`within_tolerance`) where applicable and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); manifest per run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); manifest per run
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -122,13 +122,13 @@ flowchart LR
   `preprocessing.json`, `graph.nir.json` **only when the model is exportable**,
   checksums/signature. A non-exportable model yields a typed refusal, not a
   broken bundle.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - For exportable models: `InferenceSession.load(bundle)`, `.reset()`,
   `.step(frame)`, `.run_stream(frames)`; state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1).
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1).
 - For simulation-only attention models: the closed-loop simulator path remains
   the reference; the session is available but the export gate is explicit.
 
@@ -136,28 +136,28 @@ flowchart LR
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle` — serving the **exportable**
   control model; the research-only model is served via the in-process simulator
-  path ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  path ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive the served control model
-  ([`client.py`](spikeforge_clients/client.py:1)); `spikeforge-io` supplies
-  windowing for long sequences ([`windowing.py`](spikeforge_io/windowing.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)); `spikeforge-io` supplies
+  windowing for long sequences ([`windowing.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/windowing.py#L1)).
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   latency histogram, throughput, peak memory, spike sparsity per stage.
 - Serving benchmark p50/p99 + throughput at long `T`, wired into the regression
-  gate ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  gate ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
-- Pruning ([`pruning.py`](spikeforge/compression/pruning.py:1)) plus weight-only
-  quantization ([`quantize.py`](spikeforge_targets/quantize.py:103)) to test
+- Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) plus weight-only
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)) to test
   whether the efficiency case survives compression; drift recorded.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the **exportable control** (`sequence_mlp`) on `reference` and
   `norse` (and `lava_loihi2` where it lowers) with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)). The attention model
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)). The attention model
   is **not** a test-deploy row; it reports a typed refusal and the upstream NIR
   primitive gap is named as not-ours.
 
@@ -183,7 +183,7 @@ long-sequence research story and makes the export boundary explicit.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1 (released `spikeforge/serving/`); W2 (frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W6 observability/benchmarks;
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W6 observability/benchmarks;
 PT-W3 for the served control path. Tracked by umbrella issue #12; reference
 implementation UC-1 (released in spikeforge 0.3.0).
 

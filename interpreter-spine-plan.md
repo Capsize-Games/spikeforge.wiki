@@ -59,30 +59,30 @@ the spine is proven.
 
 | Capability the goal requires | Current reality | Anchor |
 |---|---|---|
-| Configurable topology | One hardcoded 2-layer FC LIF, hand-written loop | [`SpikingNet`](spikeforge/network/spiking_net.py:10), [`forward_spikes()`](spikeforge/network/spiking_net.py:37) |
+| Configurable topology | One hardcoded 2-layer FC LIF, hand-written loop | [`SpikingNet`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L10), [`forward_spikes()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L37) |
 | Conv / recurrent support | None | n/a |
-| Neuron model library | Only `snn.Leaky` with `beta` | [`SpikingNet.__init__()`](spikeforge/network/spiking_net.py:26) |
+| Neuron model library | Only `snn.Leaky` with `beta` | [`SpikingNet.__init__()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L26) |
 | Graph representation / tracing | None; no fx, no IR | n/a |
-| NIR dependency | Not present | [`requirements.txt`](requirements.txt:1), [`setup.py`](setup.py:38) |
+| NIR dependency | Not present | [`requirements.txt`](https://github.com/Capsize-Games/spikeforge/blob/main/requirements.txt#L1), `setup.py` |
 | NIR export | None | n/a |
 | NIR execution / cross-check | None | n/a |
 | Numerical validation | None | n/a |
-| State introspection | Spikes only, no `U[t]`/`I[t]` | [`infer_spikes()`](spikeforge/network/inference.py:8) |
-| Educational vs production mode | Implicit via `track` flag only | [`_pack()`](spikeforge/network/spiking_net.py:62) |
-| Topology in checkpoints | `meta` stores dataset/hidden/beta only | [`save()`](spikeforge/training/checkpoint_mixin.py:19) |
+| State introspection | Spikes only, no `U[t]`/`I[t]` | [`infer_spikes()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/inference.py#L8) |
+| Educational vs production mode | Implicit via `track` flag only | [`_pack()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L62) |
+| Topology in checkpoints | `meta` stores dataset/hidden/beta only | [`save()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L19) |
 | Tests | No `tests/` directory exists | repo root listing |
 
 ### Back-compat surface that must not break
 
 - `SpikingNet.forward(x, num_steps)` and `SpikingNet.forward_spikes(spikes, track)`
-  return contracts are consumed by [`TrainingEngine._train_batch()`](spikeforge/training/training_engine.py:130),
-  [`predict()`](spikeforge/training/training_engine.py:143),
-  [`inference.infer_spikes()`](spikeforge/network/inference.py:12), and
-  [`device.warmup()`](spikeforge/runtime/device.py:115).
+  return contracts are consumed by [`TrainingEngine._train_batch()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L130),
+  [`predict()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L143),
+  [`inference.infer_spikes()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/inference.py#L12), and
+  [`device.warmup()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/runtime/device.py#L115).
 - `SpikingNet` parameter names `_fc1`, `_lif1`, `_fc2`, `_lif2` are baked into
   saved `state_dict`s; existing checkpoints in `MODEL_DIR` must keep loading.
 - Properties `hidden`, `beta`, `num_classes`, `input_size` are read by
-  [`model_loaded_payload()`](server/payloads.py:26) and the device bench.
+  [`model_loaded_payload()`](https://github.com/Capsize-Games/spikeforge/blob/main/server/payloads.py#L26) and the device bench.
 - `main.py` / `main_encodings.py` exporters must keep running unchanged.
 
 ---
@@ -182,15 +182,15 @@ Modified files:
 
 | File | Change |
 |---|---|
-| [`spiking_net.py`](spikeforge/network/spiking_net.py:10) | Re-implement as a wrapper over the `fc_legacy` preset; keep `_fc1/_lif1/_fc2/_lif2`, `forward`, `forward_spikes`, properties |
-| [`inference.py`](spikeforge/network/inference.py:8) | Consume the simulator; add optional membrane trajectory without changing existing payload keys |
-| [`training_engine.py`](spikeforge/training/training_engine.py:24) | Build the configured topology; expose the spec |
-| [`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:19) | Persist the `TopologySpec` in `meta` |
-| [`encoding_mixin.py`](spikeforge/training/encoding_mixin.py:9) | Unchanged (encoder contract is stable) |
-| [`train_config.py`](server/schemas/train_config.py:10) | Add `topology: str` and `topology_params: dict` |
-| [`handlers.py`](server/handlers.py:222) | Add `nir_export` / `nir_validate` dispatch and handlers |
-| [`server_message.py`](server/schemas/server_message.py:8) | Add `nir_graph` / `nir_validation` types |
-| [`requirements.txt`](requirements.txt:1), [`setup.py`](setup.py:38) | Add `nir` + `nirtorch` (an optional `nir` extra, on by default in Docker) |
+| [`spiking_net.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/spiking_net.py#L10) | Re-implement as a wrapper over the `fc_legacy` preset; keep `_fc1/_lif1/_fc2/_lif2`, `forward`, `forward_spikes`, properties |
+| [`inference.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/inference.py#L8) | Consume the simulator; add optional membrane trajectory without changing existing payload keys |
+| [`training_engine.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L24) | Build the configured topology; expose the spec |
+| [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L19) | Persist the `TopologySpec` in `meta` |
+| [`encoding_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/encoding_mixin.py#L9) | Unchanged (encoder contract is stable) |
+| [`train_config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/train_config.py#L10) | Add `topology: str` and `topology_params: dict` |
+| [`handlers.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/handlers.py#L222) | Add `nir_export` / `nir_validate` dispatch and handlers |
+| [`server_message.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/schemas/server_message.py#L8) | Add `nir_graph` / `nir_validation` types |
+| [`requirements.txt`](https://github.com/Capsize-Games/spikeforge/blob/main/requirements.txt#L1), `setup.py` | Add `nir` + `nirtorch` (an optional `nir` extra, on by default in Docker) |
 
 New CLI module `spikeforge/cli/verify.py` exposes
 `python -m spikeforge.cli.verify export --topology conv_net` and

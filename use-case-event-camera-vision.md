@@ -69,45 +69,45 @@ flowchart LR
 
 ### 3.1 Data
 - **Sources:** DVS128 Gesture and CIFAR10-DVS public event datasets
-  ([`event_datasets.md`](documentation/event-datasets.md:1)), plus a deterministic
+  ([`event_datasets.md`](https://github.com/Capsize-Games/spikeforge/blob/main/documentation/event-datasets.md#L1)), plus a deterministic
   synthetic event generator for CI (paralleling
-  [`synthetic.py`](spikeforge/events/synthetic.py:1)).
+  [`synthetic.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/synthetic.py#L1)).
 - **Contract:** events `(x, y, p, t)` are accumulated into `[T, 2, H, W]`
   polarity rasters over `T` slice windows with a frozen slice width; train-fitted
   normalization and the raster geometry live in `preprocessing.json` in the
   bundle.
 - **Repo fit:** event loading and the polarity raster live in
-  `spikeforge/events/` ([`event_sample.py`](spikeforge/events/event_sample.py:1),
-  [`event_bridge.py`](spikeforge/events/event_bridge.py:1)); replay belongs to
-  `spikeforge-io` ([`replay.py`](spikeforge_io/replay.py:1)).
+  `spikeforge/events/` ([`event_sample.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/event_sample.py#L1),
+  [`event_bridge.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/event_bridge.py#L1)); replay belongs to
+  `spikeforge-io` ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 3.2 Encoding
 - **Primary coding:** *identity / event-native* — the raster is already binary,
   so the "encoder" is the raster builder; where a coded path is needed, `rate`
   over the slice is the documented fallback. A frozen
-  [`EncodeSpec`](spikeforge/serving/encode_spec.py:1) records whichever path is
+  [`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1) records whichever path is
   used so the bundle stays self-describing.
 - **Input shape:** `[T, 2, H, W]`, matching the event raster contract and the
   simulator's `[T, …]` loop.
 
 ### 3.3 Model
 - **Topology:** `dvs128_gesture` preset for the small path;
-  [`builder.py`](spikeforge/topology/builder.py:1) for a compact convolutional
-  spiking net; declared once as a [`TopologySpec`](spikeforge/topology/spec.py:1).
+  [`builder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/builder.py#L1) for a compact convolutional
+  spiking net; declared once as a [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Head:** softmax classifier over gesture classes; a detection variant swaps
   the head for a per-window score.
-- **Reuse:** [`TrainingEngine`](spikeforge/training/training_engine.py:1),
+- **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, BPTT over event slices
-  ([`checkpoint_mixin.py`](spikeforge/training/checkpoint_mixin.py:75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
 
 ### 3.4 Evaluation
 - Top-1 accuracy / macro-F1 / per-class recall on the held-out event split.
 - **Event-native metrics:** input spike density, per-stage spike sparsity, and
   parity of readout vs spikes through the simulator (default tolerances from
-  [`rewrite_drift.py`](spikeforge_targets/rewrite_drift.py:1)).
+  [`rewrite_drift.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/rewrite_drift.py#L1)).
 - Validation: NIR drift (`within_tolerance`) and determinism
-  ([`determinism.py`](spikeforge/tracking/determinism.py:82)); manifest per run
-  ([`manifest.py`](spikeforge/tracking/manifest.py:35)).
+  ([`determinism.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/determinism.py#L82)); manifest per run
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35)).
 
 ---
 
@@ -117,49 +117,49 @@ flowchart LR
 - `model.spkf` with `manifest.json`, `weights.pt`, `encode_config.json`,
   `preprocessing.json` (raster geometry + slice width), `graph.nir.json`,
   checksums/signature.
-- Anchors: [`bundle.py`](spikeforge/serving/bundle.py:1),
-  [`bundle_manifest.py`](spikeforge/serving/bundle_manifest.py:1).
+- Anchors: [`bundle.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle.py#L1),
+  [`bundle_manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/bundle_manifest.py#L1).
 
 ### 4.2 Stateful runtime
 - `InferenceSession.load(bundle)`, `.reset()`, `.step(frame) -> Prediction`,
   `.run_stream(frames)`; carried membrane state via
-  [`StateTree`](spikeforge/serving/state_tree.py:1) so a gesture can span windows.
+  [`StateTree`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/state_tree.py#L1) so a gesture can span windows.
 - Shares the per-step body with the closed loop
-  ([`step.py`](spikeforge/serving/step.py:1)).
+  ([`step.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/step.py#L1)).
 
 ### 4.3 Service
 - `spikeforge-serve`: `POST /v1/predict`, `POST /v1/reset`, `GET|WS /v1/stream`,
   `GET /health`, `GET /metrics`, `GET /v1/bundle`
-  ([`app.py`](spikeforge_serve/app.py:1), [`service.py`](spikeforge_serve/service.py:1)).
+  ([`app.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/app.py#L1), [`service.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_serve/service.py#L1)).
 - Session ids per recording/camera; bounded batching; concurrency cap; auth;
   stream backpressure for continuous event feeds.
 
 ### 4.4 Clients and I/O
 - `spikeforge-clients` SDKs drive `predict`/`stream`
-  ([`client.py`](spikeforge_clients/client.py:1)).
+  ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - A **recorded-stream replay harness** in `spikeforge-io` feeds a stored event
   file into `/v1/stream` deterministically
-  ([`replay.py`](spikeforge_io/replay.py:1), [`adapters.py`](spikeforge_io/adapters.py:64)).
+  ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1), [`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64)).
   A live DVS-camera adapter is optional (W7) and out of the MVP.
 
 ### 4.5 Observability
-- Prometheus over the registry ([`registry.py`](spikeforge/observability/registry.py:1)):
+- Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):
   latency histogram, throughput, queue depth, per-stage spike sparsity, class
   score distribution.
 - Serving benchmark p50/p99, throughput at concurrency N, cold start, peak
   memory, wired into the regression gate
-  ([`compare.py`](spikeforge/benchmark/compare.py:123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
 
 ### 4.6 Compression option
 - Optional structured prune of spiking conv channels via
-  [`pruning.py`](spikeforge/compression/pruning.py:1) plus weight-only
-  quantization ([`quantize.py`](spikeforge_targets/quantize.py:103)); drift from
-  [`PruningReport`](spikeforge/compression/pruning.py:48) recorded in the bundle.
+  [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) plus weight-only
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); drift from
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) recorded in the bundle.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the compact conv spiking net on `reference`, `norse`, and
   `lava_loihi2` (CPU emulator) with a parity report
-  ([`test_deploy.py`](spikeforge_targets/test_deploy.py:1)); `estimate: true`
+  ([`test_deploy.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/test_deploy.py#L1)); `estimate: true`
   everywhere and `available: false` with a reason when an SDK is absent.
 
 ---
@@ -184,7 +184,7 @@ chip-less DVS story.
 ## 6. Dependencies and out of scope
 
 **Depends on:** PT-W1/W2 (released `spikeforge/serving/` + frozen
-[`EncodeSpec`](spikeforge/serving/encode_spec.py:1)); PT-W3 `spikeforge-serve`;
+[`EncodeSpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/serving/encode_spec.py#L1)); PT-W3 `spikeforge-serve`;
 PT-W6 observability + serving benchmarks; PT-W7 I/O adapters (replay; live-camera
 adapter optional). Tracked by umbrella issue #12; reference implementation UC-1
 (released in spikeforge 0.3.0).

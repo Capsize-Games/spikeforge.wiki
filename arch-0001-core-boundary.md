@@ -69,7 +69,7 @@ Enforcement has two independent mechanisms; both must pass.
 ### 1. Extend the blocked-deps runtime gate
 
 The existing blocker at
-[`scripts/blocked_deps/sitecustomize.py`](scripts/blocked_deps/sitecustomize.py:21)
+[`scripts/blocked_deps/sitecustomize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/scripts/blocked_deps/sitecustomize.py#L21)
 makes a listed package unimportable at runtime so graceful-degradation paths are
 exercised even when the optional extras are installed. Its `BLOCKED` set today
 covers the SDKs but **not** `fastapi`, `pydantic`, or `uvicorn`, which were only

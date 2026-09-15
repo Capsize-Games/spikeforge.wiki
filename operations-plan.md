@@ -20,26 +20,26 @@ out of scope.
 
 | Capability | Current reality | Anchor |
 |---|---|---|
-| Metrics registry | In-memory only, surfaced via `system_stats` | [`metrics.py`](spikeforge/observability/metrics.py:14) |
-| Metrics registry impl | `MetricsRegistry` counters/gauges/timers | [`registry.py`](spikeforge/observability/registry.py) |
-| Structured logs | Opt-in JSON logging | [`logging_setup.py`](spikeforge/observability/logging_setup.py) |
-| Reproducibility manifest | Config hash, seed, versions, history | [`manifest.py`](spikeforge/tracking/manifest.py:35) |
-| Bit-exactness | Documented as **not** bit-exact | [`manifest.py`](spikeforge/tracking/manifest.py:70) |
-| External tracking | Local `MODEL_DIR` only, by design | [`model_store.py`](spikeforge/network/model_store.py:34) |
-| Benchmark store | File-based, regression gating | [`store.py`](spikeforge/benchmark/store.py), [`compare.py`](spikeforge/benchmark/compare.py) |
-| Docs | Markdown plans only | [`ecosystem_roadmap.md`](plans/ecosystem_roadmap.md:1) |
-| Persistence root | `DATA_DIR`, `MODEL_DIR` | [`config.py`](spikeforge/config.py:10) |
+| Metrics registry | In-memory only, surfaced via `system_stats` | [`metrics.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/metrics.py#L14) |
+| Metrics registry impl | `MetricsRegistry` counters/gauges/timers | [`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py) |
+| Structured logs | Opt-in JSON logging | [`logging_setup.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/logging_setup.py) |
+| Reproducibility manifest | Config hash, seed, versions, history | [`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L35) |
+| Bit-exactness | Documented as **not** bit-exact | [`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L70) |
+| External tracking | Local `MODEL_DIR` only, by design | [`model_store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/network/model_store.py#L34) |
+| Benchmark store | File-based, regression gating | [`store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/store.py), [`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py) |
+| Docs | Markdown plans only | [`ecosystem_roadmap.md`](https://github.com/Capsize-Games/spikeforge/blob/main/plans/ecosystem_roadmap.md#L1) |
+| Persistence root | `DATA_DIR`, `MODEL_DIR` | [`config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/config.py#L10) |
 
 ### 1.1 Invariants that must not break
 
 - The local file-based manifest/checkpoint design remains the **default**; a
   sink is opt-in and its absence is never an error
-  ([`ecosystem_roadmap.md`](plans/ecosystem_roadmap.md:372)).
+  ([`ecosystem_roadmap.md`](https://github.com/Capsize-Games/spikeforge/blob/main/plans/ecosystem_roadmap.md#L372)).
 - `system_stats` keeps its existing `cpu`/`gpu`/`device`/`metrics` keys
-  ([`stats.py`](server/stats.py)).
+  ([`stats.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/stats.py)).
 - The benchmark store/suite/compare contracts are unchanged; energy is additive.
 - `ReproducibilityManifest.to_dict` keys stay stable; new fields are additive
-  ([`manifest.py`](spikeforge/tracking/manifest.py:60)).
+  ([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L60)).
 - `ruff`, the test suite, and the client build stay green.
 
 ---
@@ -60,16 +60,16 @@ spikeforge/observability/
   snapshot.py      snapshot dataclass: timestamp, run id, metrics
 ```
 
-- `METRICS_DIR` is a new setting in [`config.py`](spikeforge/config.py:10),
+- `METRICS_DIR` is a new setting in [`config.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/config.py#L10),
   defaulting to `DATA_DIR/metrics`, overridable with `SPIKEFORGE_METRICS_DIR`
   (roadmap decision 6).
 - `persistence.flush()` writes the current
-  [`metrics.snapshot()`](spikeforge/observability/metrics.py:42); `load()`
+  [`metrics.snapshot()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/metrics.py#L42); `load()`
   returns the latest snapshot for a run id without mutating the live registry.
 - The `system_stats` reply gains an additive `metrics_persisted` flag and the
   timestamp of the last flush; existing keys are untouched
-  ([`stats.py`](server/stats.py)).
-- The benchmark store ([`store.py`](spikeforge/benchmark/store.py)) is
+  ([`stats.py`](https://github.com/Capsize-Games/spikeforge/blob/main/server/stats.py)).
+- The benchmark store ([`store.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/store.py)) is
   unchanged; it already persists runs, so energy/op-count blocks ride along.
 
 ---
@@ -103,7 +103,7 @@ which sink it used and why, satisfying the honesty rule.
 
 ### 3.2 Wiring
 
-[`CheckpointMixin._manifest`](spikeforge/training/checkpoint_mixin.py:55)
+[`CheckpointMixin._manifest`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L55)
 already builds the manifest; it calls `sinks.emit(manifest)` after the local
 write. Because probes are isolated, an absent package is a recorded reason, not
 a crash.
@@ -115,7 +115,7 @@ a crash.
 ### 4.1 Design
 
 The manifest already states `bit_exact: false` with the reasons
-([`manifest.py`](spikeforge/tracking/manifest.py:70)). WS-E turns the
+([`manifest.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/tracking/manifest.py#L70)). WS-E turns the
 documented gap into a measurable path:
 
 ```
@@ -161,7 +161,7 @@ scripts/build_docs.sh     build + --check (fails on broken links)
 |---|---|
 | WebSocket | `system_stats` gains additive `metrics_persisted`/timestamp; no new action required |
 | CLI | `spikeforge-benchmark` unchanged; new `spikeforge-docs` optional script wrapping `build_docs.sh` (roadmap lists it under packaging) |
-| Client | [`ResourceMonitor.tsx`](client/src/components/ResourceMonitor.tsx) shows the persisted-metrics indicator; [`BenchmarkPanel.tsx`](client/src/components/BenchmarkPanel.tsx) shows the energy block when present |
+| Client | [`ResourceMonitor.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/ResourceMonitor.tsx) shows the persisted-metrics indicator; [`BenchmarkPanel.tsx`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/BenchmarkPanel.tsx) shows the energy block when present |
 
 ---
 

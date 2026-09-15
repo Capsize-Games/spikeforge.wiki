@@ -17,21 +17,21 @@ it is absent (see the last section).
 
 | # | Script | Journey |
 |---|---|---|
-| 1 | [`01_train_image_model.py`](01_train_image_model.py) | Train an image model headlessly |
-| 2 | [`02_train_event_model.py`](02_train_event_model.py) | Train an event model via the labelled synthetic path |
-| 3 | [`03_encode_and_inspect.py`](03_encode_and_inspect.py) | Encode + inspect spikes |
-| 4 | [`04_nir_export_validate.py`](04_nir_export_validate.py) | Export to NIR + validate drift |
-| 5 | [`05_hub_browse_import.py`](05_hub_browse_import.py) | Browse/inspect/import from the hub |
-| 6 | [`06_deploy_and_run_backend.py`](06_deploy_and_run_backend.py) | Deployment report + reference backend |
-| 7 | [`07_energy_sparse_dense.py`](07_energy_sparse_dense.py) | Estimate energy sparse-vs-dense |
-| 8 | [`08_sequence_experiments.py`](08_sequence_experiments.py) | Sequence experiments (exportable vs simulation-only) |
-| 9 | [`09_onnx_roundtrip.py`](09_onnx_roundtrip.py) | ONNX round-trip |
-| 10 | [`10_reproducibility_benchmark.py`](10_reproducibility_benchmark.py) | Reproducibility manifest + benchmark save/compare |
-| 11 | [`11_streaming_timeseries.py`](11_streaming_timeseries.py) | UC-1 streaming time-series train/eval + bundle serving parity |
-| 11 | [`11_held_out_digit_memory.py`](11_held_out_digit_memory.py) | One-shot, no-forgetting memory: teach a held-out digit live |
-| 12 | [`12_few_shot_character_generalization.py`](12_few_shot_character_generalization.py) | Episodic embedder + one-shot memory on unseen characters |
-| 13 | [`13_relational_reversal_task.py`](13_relational_reversal_task.py) | Falsification-first reversal-learning test of a frozen predictor |
-| 14 | [`14_stdp_learning_window.py`](14_stdp_learning_window.py) | Trace the STDP learning-window curve from real spike pairs |
+| 1 | [`01_train_image_model.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/01_train_image_model.py) | Train an image model headlessly |
+| 2 | [`02_train_event_model.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/02_train_event_model.py) | Train an event model via the labelled synthetic path |
+| 3 | [`03_encode_and_inspect.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/03_encode_and_inspect.py) | Encode + inspect spikes |
+| 4 | [`04_nir_export_validate.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/04_nir_export_validate.py) | Export to NIR + validate drift |
+| 5 | [`05_hub_browse_import.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/05_hub_browse_import.py) | Browse/inspect/import from the hub |
+| 6 | [`06_deploy_and_run_backend.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/06_deploy_and_run_backend.py) | Deployment report + reference backend |
+| 7 | [`07_energy_sparse_dense.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/07_energy_sparse_dense.py) | Estimate energy sparse-vs-dense |
+| 8 | [`08_sequence_experiments.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/08_sequence_experiments.py) | Sequence experiments (exportable vs simulation-only) |
+| 9 | [`09_onnx_roundtrip.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/09_onnx_roundtrip.py) | ONNX round-trip |
+| 10 | [`10_reproducibility_benchmark.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/10_reproducibility_benchmark.py) | Reproducibility manifest + benchmark save/compare |
+| 11 | [`11_streaming_timeseries.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/11_streaming_timeseries.py) | UC-1 streaming time-series train/eval + bundle serving parity |
+| 11 | [`11_held_out_digit_memory.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/11_held_out_digit_memory.py) | One-shot, no-forgetting memory: teach a held-out digit live |
+| 12 | [`12_few_shot_character_generalization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/12_few_shot_character_generalization.py) | Episodic embedder + one-shot memory on unseen characters |
+| 13 | [`13_relational_reversal_task.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/13_relational_reversal_task.py) | Falsification-first reversal-learning test of a frozen predictor |
+| 14 | [`14_stdp_learning_window.py`](https://github.com/Capsize-Games/spikeforge/blob/main/examples/14_stdp_learning_window.py) | Trace the STDP learning-window curve from real spike pairs |
 
 ---
 
@@ -254,5 +254,5 @@ Artifacts go to a temporary directory.
 The other eight scripts use only the core install plus `nir`/`events` (or the
 cached datasets). The console-script equivalents for every journey are listed
 in [`COOKBOOK.md`](Cookbook); see
-[`OPEN_SOURCE_CHECKLIST.md`](../OPEN_SOURCE_CHECKLIST.md) for the project's
+[`OPEN_SOURCE_CHECKLIST.md`](https://github.com/Capsize-Games/spikeforge/blob/main/OPEN_SOURCE_CHECKLIST.md) for the project's
 pre-release state.

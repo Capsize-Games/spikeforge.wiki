@@ -1,8 +1,8 @@
 # Developer script
 
-[`scripts/dev.sh`](../scripts/dev.sh) bundles the common tasks (setup, lint,
+[`scripts/dev.sh`](https://github.com/Capsize-Games/spikeforge/blob/main/scripts/dev.sh) bundles the common tasks (setup, lint,
 tests, dev servers, dataset cache, Docker),
-and [`scripts/docker_server.sh`](../scripts/docker_server.sh) builds and runs the
+and [`scripts/docker_server.sh`](https://github.com/Capsize-Games/spikeforge/blob/main/scripts/docker_server.sh) builds and runs the
 server from the Docker container:
 
 ```bash

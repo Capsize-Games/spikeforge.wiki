@@ -2,21 +2,21 @@
 
 ### Sparse runner
 
-[`event_runtime.sparse_run()`](../spikeforge_targets/event_runtime/sparse_runner.py:1)
+[`event_runtime.sparse_run()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/event_runtime/sparse_runner.py#L1)
 is a parallel, training-free inference path that propagates spike events
 instead of dense MACs. It returns a `SparseResult` with the same readout
 contract as the dense `Trajectory`, and
-[`dense_compare`](../spikeforge_targets/event_runtime/dense_compare.py:1) proves
+[`dense_compare`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/event_runtime/dense_compare.py#L1) proves
 parity within tolerance. The dense path stays the untouched default.
 
-[`SynapticCounter`](../spikeforge_targets/event_runtime/counters.py:1) tallies **SOP**
+[`SynapticCounter`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/event_runtime/counters.py#L1) tallies **SOP**
 (synaptic ops), **MAC** (dense baseline), **AC**, and timesteps; for a sparse
 input `SOP < MAC` by the active-spike ratio.
 
 ### Declared per-target cost tables
 
 Each target carries a declared cost table under
-[`energy/costs/`](../spikeforge_targets/energy/costs/reference.json:1) (`reference`,
+[`energy/costs/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/energy/costs/reference.json#L1) (`reference`,
 `norse`, `lava_loihi2`, `spinnaker2`, `speck`, `xylo`), giving energy per
 SOP/MAC/AC and latency per timestep. Every table is `"measured": false` and
 carries its `source`.
@@ -30,7 +30,7 @@ spikeforge-energy report  --topology conv_net --target reference
 
 `account` prints the report; `report` adds the sparse-vs-dense parity block.
 The `energy_report` WebSocket action and the benchmark `--energy` path carry
-the same payload; [`EnergyPanel`](../client/src/components/EnergyPanel.tsx:1)
+the same payload; [`EnergyPanel`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/components/EnergyPanel.tsx#L1)
 renders it with a prominent estimate badge.
 
 ### The estimate-vs-measured rule

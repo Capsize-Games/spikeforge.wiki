@@ -5,15 +5,15 @@ neuron-state introspection behind one shared code path.
 
 ### Execution modes
 
-`ExecutionMode` ([`runtime/execution_mode.py`](../spikeforge/runtime/execution_mode.py))
+`ExecutionMode` ([`runtime/execution_mode.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/runtime/execution_mode.py))
 is a flag on the single temporal loop, not a fork:
 
 - `EDUCATIONAL` records every per-step trace; `PRODUCTION` records none and
   runs lean.
-- [`simulator.run()`](../spikeforge/simulator/runner.py:21) takes
+- [`simulator.run()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/runner.py#L21) takes
   `mode=...` and also exposes `track` / `membrane` / `current` for
   finer-grained capture.
-- [`simulator.run_production()`](../spikeforge/simulator/production.py:14)
+- [`simulator.run_production()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/production.py#L14)
   returns a `ProductionResult(trajectory, compiled, status)`. `compiled` is
   opt-in (`torch.compile`) and falls back transparently to eager, with
   `status` in `{"eager", "unavailable", "compiled", "fallback"}`.
@@ -23,7 +23,7 @@ behaviour.
 
 ### Trajectory capture
 
-`Trajectory` ([`simulator/trajectory.py`](../spikeforge/simulator/trajectory.py:9))
+`Trajectory` ([`simulator/trajectory.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/simulator/trajectory.py#L9))
 carries the averaged readout `logits` plus per-neuron-stage traces of spikes
 `S[t]`, membrane `U[t]`, and input current `I[t]` (`currents` is the merged
 inbound activation each stage received before its update). Educational mode
@@ -31,7 +31,7 @@ fills all three; production mode leaves them empty.
 
 ### Trajectory metrics
 
-[`introspection.metrics.trajectory_metrics()`](../spikeforge/introspection/metrics.py:28)
+[`introspection.metrics.trajectory_metrics()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/introspection/metrics.py#L28)
 gathers, per stage:
 
 - **firing rate** — mean spikes per neuron per step.
@@ -44,7 +44,7 @@ The result holds only plain JSON types.
 
 ### Encoding and decoding introspection
 
-[`introspection.encoding.encoding_report()`](../spikeforge/introspection/encoding.py:142)
+[`introspection.encoding.encoding_report()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/introspection/encoding.py#L142)
 encodes one image, reconstructs it where the coding is invertible, and
 reports firing rate, sparsity, and coding-specific stats. The reconstruction
 is explicitly approximate, documented in the report's `approximation` field:
@@ -61,25 +61,25 @@ is explicitly approximate, documented in the report's `approximation` field:
 
 ### Surrogate gradients
 
-[`introspection.surrogate`](../spikeforge/introspection/surrogate.py:1)
+[`introspection.surrogate`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/introspection/surrogate.py#L1)
 discovers the selectable surrogate factories from the installed
 `snntorch.surrogate` (so the list always matches what snnTorch provides).
 `list_surrogates()` names them and
-[`surrogate_curve()`](../spikeforge/introspection/surrogate.py:94) samples
+[`surrogate_curve()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/introspection/surrogate.py#L94) samples
 the backward-pass derivative `dS/dU` into parallel `x`/`y` lists. Neurons
 accept an optional `surrogate` build parameter; leaving it unset (the
 default) keeps the build byte-identical to before.
 
 ### Neuron comparison lab
 
-[`introspection.comparison.compare_neurons()`](../spikeforge/introspection/comparison.py:59)
+[`introspection.comparison.compare_neurons()`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/introspection/comparison.py#L59)
 runs the same seeded input through every registered neuron kind (Leaky,
 Lapicque, Synaptic, recurrent LIF, and Alpha) and returns
 `{kind: Trajectory}` for side-by-side diffing.
 
 ### Benchmark harness
 
-[`spikeforge/benchmark/`](../spikeforge/benchmark/__init__.py:1)
+[`spikeforge/benchmark/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/__init__.py#L1)
 measures wall time and memory of forward and backward passes for each mode
 (and, with `--compiled`, the compiled production path):
 
@@ -96,7 +96,7 @@ and warmed up, and unavailable metrics are reported as `null`.
 ### WebSocket actions
 
 Six data-only actions were added, with client types in
-[`client/src/introspectionTypes.ts`](../client/src/introspectionTypes.ts:1):
+[`client/src/introspectionTypes.ts`](https://github.com/Capsize-Games/spikeforge/blob/main/client/src/introspectionTypes.ts#L1):
 
 | Action | Server reply | Payload |
 |---|---|---|
