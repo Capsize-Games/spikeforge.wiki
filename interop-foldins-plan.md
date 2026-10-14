@@ -25,7 +25,7 @@ animation** in the client. Each is a small, independently verifiable phase.
 | `nirtorch` extraction | Probe exists, extraction deferred | [`api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py#L63) |
 | Quantization | Declared in constraints only | [`target_spec.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/target_spec.py#L28) |
 | Geometry | 28x28 / square conv math hardcoded | [`presets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/presets.py#L128), [`datasets.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/data/datasets.py#L73) |
-| Hidden-layer animation | Raster snapshots only | [`INTEGRATION_PLAN.md`](https://github.com/Capsize-Games/spikeforge/blob/main/INTEGRATION_PLAN.md#L21) |
+| Hidden-layer animation | Raster snapshots only | [`integration_plan_historical.md`](https://github.com/Capsize-Games/spikeforge/blob/main/plans/integration_plan_historical.md#L21) |
 
 ### 1.1 Invariants that must not break
 
@@ -173,8 +173,8 @@ default path is unchanged.
 
 ### 6.2 Per-step hidden-layer animation
 
-**Gap.** `INTEGRATION_PLAN.md` deliberately deferred per-step hidden-layer
-*animation* ([`INTEGRATION_PLAN.md`](https://github.com/Capsize-Games/spikeforge/blob/main/INTEGRATION_PLAN.md#L21)); only rasters are
+**Gap.** `integration_plan_historical.md` deliberately deferred per-step hidden-layer
+*animation* ([`integration_plan_historical.md`](https://github.com/Capsize-Games/spikeforge/blob/main/plans/integration_plan_historical.md#L21)); only rasters are
 streamed.
 
 **Design:** extend the existing `spike_frame` stream

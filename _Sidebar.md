@@ -46,6 +46,7 @@
 - [Hub Accounts Plan](hub-accounts-plan)
 - [Hub Expansion Plan](hub-expansion-plan)
 - [Plans](Plans)
+- [Integration Plan Historical](integration-plan-historical)
 - [Interop Foldins Plan](interop-foldins-plan)
 - [Interpreter Spine Plan](interpreter-spine-plan)
 - [Memory System Research](memory-system-research)

@@ -128,7 +128,8 @@ memory, not a scoped production feature.
 ## Reference
 
 - [Project rules](https://github.com/Capsize-Games/spikeforge/blob/main/rules.md) — the style and architecture contract.
-- [Integration plan](https://github.com/Capsize-Games/spikeforge/blob/main/INTEGRATION_PLAN.md) — the original integration notes.
+- [Integration plan](integration-plan-historical) — the original
+  integration notes (historical — superseded, kept for rationale).
 
 ## Building these docs
 
