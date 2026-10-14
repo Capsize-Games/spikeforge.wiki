@@ -8,6 +8,7 @@
 - [Benchmarks](benchmarks)
 - [Dashboard](dashboard)
 - [Development](development)
+- [Encoding Goldens](encoding-goldens)
 - [Event Datasets](event-datasets)
 - [Event Runtime And Energy](event-runtime-and-energy)
 - [Features](features)
