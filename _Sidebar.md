@@ -40,6 +40,7 @@
 - [Arch 0001 Risk Register](arch-0001-risk-register)
 - [Arch 0001 Target Topology](arch-0001-target-topology)
 - [Backend Execution Plan](backend-execution-plan)
+- [C Package Contract](c-package-contract)
 - [Client Diff Classification](client-diff-classification)
 - [Ecosystem Listings](ecosystem-listings)
 - [Ecosystem Roadmap](ecosystem-roadmap)
