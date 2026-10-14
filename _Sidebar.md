@@ -53,6 +53,8 @@
 - [Interpreter Spine Plan](interpreter-spine-plan)
 - [Memory System Research](memory-system-research)
 - [Model Hub Plan](model-hub-plan)
+- [Nir C Runtime Profile](nir-c-runtime-profile)
+- [Nir Unmappable Decisions](nir-unmappable-decisions)
 - [Operations Plan](operations-plan)
 - [Production Toolkit Plan](production-toolkit-plan)
 - [Production Use Cases](production-use-cases)
