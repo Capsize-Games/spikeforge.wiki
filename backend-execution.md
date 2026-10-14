@@ -28,7 +28,7 @@ reference interpreter — returning a `BackendResult` whose `status` is `ok`,
 
 An absent SDK yields `status: "unavailable"` with a note naming the extra. SDK
 imports are confined to
-[`backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L1).
+[`backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py#L1).
 
 ### `deploy` / `rewrite` / `run`
 

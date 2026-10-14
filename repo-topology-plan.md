@@ -159,7 +159,7 @@ The codebase is closer to splittable than its single distribution suggests:
 - **Optional imports are lazy** behind `api.py` shims:
   [`nir_bridge/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py),
   [`onnx_bridge/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/onnx_bridge/api.py),
-  [`targets/backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py),
+  [`targets/backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py),
   [`events/tonic_api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/events/tonic_api.py),
   [`hub/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_hub/probe.py),
   [`targets/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py).

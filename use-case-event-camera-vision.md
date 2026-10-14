@@ -139,7 +139,7 @@ flowchart LR
   ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - A **recorded-stream replay harness** in `spikeforge-io` feeds a stored event
   file into `/v1/stream` deterministically
-  ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1), [`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64)).
+  ([`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1), [`adapters/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters/__init__.py)).
   A live DVS-camera adapter is optional (W7) and out of the MVP.
 
 ### 4.5 Observability

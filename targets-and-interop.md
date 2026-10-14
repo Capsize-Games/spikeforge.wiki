@@ -28,7 +28,7 @@ The registry ships:
 SDKs are optional and are reported **honestly**. Availability is resolved on
 demand through isolated probes
 ([`targets/probe.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/probe.py#L1) and
-[`targets/backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L1) — the
+[`targets/backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py#L1) — the
 only modules that import a backend SDK; both import nothing at module load
 time). A target whose SDK is absent is returned with `"available": false` and
 named in the report notes; it is never hidden or silently treated as ready.

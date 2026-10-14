@@ -80,7 +80,7 @@ the latency harness is the new machinery.
   `preprocessing.json` in the bundle; the stream is `[N, D]` at sensor rate,
   streamed sample-by-sample with no lookahead.
 - **Repo fit:** high-rate replay belongs to `spikeforge-io`
-  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
+  ([`adapters/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters/__init__.py), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 3.2 Encoding
 - **Primary coding:** `delta` (per-sample temporal change is the signal) with

@@ -153,7 +153,7 @@ flowchart LR
 ### 4.6 Compression option
 - Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) to fit a wearable
   budget plus weight-only/activation quantization
-  ([`activation_quant.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant.py#L1),
+  ([`activation_quant/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant/__init__.py#L1),
   [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); any sensitivity drift is
   recorded and a regression beyond tolerance **fails the release gate**.
 

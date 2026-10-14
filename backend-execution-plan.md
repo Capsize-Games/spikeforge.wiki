@@ -280,7 +280,7 @@ styling and [`DeploymentBuckets.tsx`](https://github.com/Capsize-Games/spikeforg
 
 ## 7. Risks and deferred items
 
-- **SDK API drift:** isolated in `backends/api.py`; each backend's `compile`
+- **SDK API drift:** isolated in `backends/api/`; each backend's `compile`
   begins with a probe, mirroring [`api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/api.py#L1).
 - **Lava build weight:** `lava-nc` is heavy and platform-sensitive — it stays an
   optional extra and the reference/Norse paths remain the always-available

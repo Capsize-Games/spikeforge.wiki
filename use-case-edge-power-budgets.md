@@ -93,7 +93,7 @@ flowchart LR
     achieved-vs-target [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48);
   - weight-only **and** activation/membrane quantization via
     [`quantize_schemes.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize_schemes.py#L1) and
-    [`activation_quant.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant.py#L1);
+    [`activation_quant/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant/__init__.py#L1);
   - export via [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103) and NIR
     ([`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52)).
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),

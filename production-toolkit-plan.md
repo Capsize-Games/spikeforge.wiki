@@ -54,7 +54,7 @@ and stay there.
 | NIR serialization | version-stamped graph envelope | [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52) | not bundled with weights/encoder |
 | ONNX | single forward step + metadata | [`onnx_bridge/export.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/onnx_bridge/export.py#L1) | not a temporal runtime (by design) |
 | Encoding | `SpikeEncoder` owns rate/latency/delta/random | [`spike_encoder.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L1), [`encode_config.schema.json`](https://github.com/Capsize-Games/spikeforge/blob/main/protocol/payloads/encode_config.schema.json#L1) | encoding not frozen into the artifact |
-| Targets | 6 declared; `reference`/`norse`/`lava_loihi2` executable | [`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L145), [`backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L20) | `speck`/`xylo`/`spinnaker2` not wired |
+| Targets | 6 declared; `reference`/`norse`/`lava_loihi2` executable | [`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L145), [`backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py) | `speck`/`xylo`/`spinnaker2` not wired |
 | Lava path | defaults to **Loihi 2 CPU emulator**, device opt-in | [`lava_backend.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/lava_backend.py#L33) | document it; broaden lowering |
 | Energy | declared tables, `measured: false`; measurement hook exists | [`accounting.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/energy/accounting.py#L1) | nothing (honest by design) |
 | Quantization | weight-only schemes | [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103), [`quantize_schemes.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize_schemes.py#L1) | no activation/membrane quant |
@@ -67,7 +67,7 @@ and stay there.
 
 - `reference` stays available unconditionally ([`catalog.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/catalog.py#L61)); every report stays `estimate: true` where applicable.
 - The closed-loop `run()` / `run_production()` surfaces, the WebSocket protocol ([`protocol/`](https://github.com/Capsize-Games/spikeforge/blob/main/protocol/README.md#L1)), and all existing payload keys stay **additive**.
-- Core stays **headless and dependency-light**: no `fastapi`/`uvicorn`/`pydantic` in `spikeforge` (enforced by [`check_core_boundary.py`](https://github.com/Capsize-Games/spikeforge/blob/main/scripts/check_core_boundary.py#L1)); SDK imports stay confined to isolated probes ([`backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L1)).
+- Core stays **headless and dependency-light**: no `fastapi`/`uvicorn`/`pydantic` in `spikeforge` (enforced by [`check_core_boundary.py`](https://github.com/Capsize-Games/spikeforge/blob/main/scripts/check_core_boundary.py#L1)); SDK imports stay confined to isolated probes ([`backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py#L1)).
 - House style: one class per file, ≤250-line files, ≤20-line functions, 79 columns ([`rules.md`](https://github.com/Capsize-Games/spikeforge/blob/main/rules.md#L1)).
 
 ---
@@ -225,7 +225,7 @@ matrix so "test deploy" is a first-class, documented experience.
 | `xylo` | Rockpool Xylo simulator | vendor SDK | declared only | isolated probe + backend |
 | `spinnaker2` | sPyNNaker / py-spinnaker2 host sim | vendor SDK | declared only | isolated probe + backend |
 
-- **Design:** each backend follows [`backends/api.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api.py#L1)
+- **Design:** each backend follows [`backends/api/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/api/__init__.py#L1)
   (isolated import, `available()`, `compile()`, `run()`) and returns a
   `BackendResult` with a `path` + notes that name the emulator
   (pattern: [`lava_backend.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/backends/lava_backend.py#L33)).

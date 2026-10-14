@@ -135,7 +135,7 @@ flowchart LR
 - `spikeforge-clients` SDKs call `predict`/`stream`
   ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - `spikeforge-io` adapters (MQTT/Kafka/replay) feed the stream
-  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
+  ([`adapters/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters/__init__.py), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
 - Prometheus over the registry ([`registry.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/observability/registry.py#L1)):

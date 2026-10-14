@@ -87,7 +87,7 @@ released W1/W2/W3 machinery and adds only the audio front end.
   stored in the bundle (W2), preventing train/serve skew.
 - **Repo fit:** windowing/normalization belongs to `spikeforge-io`
   ([`windowing.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/windowing.py#L1)); an audio source adapter lands
-  beside the existing adapters ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64)).
+  beside the existing adapters ([`adapters/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters/__init__.py)).
 
 ### 3.2 Encoding
 - **Primary coding:** `latency` (time-to-first-spike carries feature salience,
@@ -148,7 +148,7 @@ released W1/W2/W3 machinery and adds only the audio front end.
 - `spikeforge-clients` Python/TS/CLI SDKs call `predict`/`stream`
   ([`client.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_clients/client.py#L1)).
 - A `spikeforge-io` audio adapter replays recorded WAV into `/v1/stream`
-  ([`adapters.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters.py#L64), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
+  ([`adapters/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/adapters/__init__.py), [`replay.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_io/replay.py#L1)).
 
 ### 4.5 Observability
 - Prometheus over the metrics registry
