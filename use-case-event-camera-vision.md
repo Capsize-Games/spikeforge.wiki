@@ -98,7 +98,7 @@ flowchart LR
   the head for a per-window score.
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, BPTT over event slices
-  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34)).
 
 ### 3.4 Evaluation
 - Top-1 accuracy / macro-F1 / per-class recall on the held-out event split.
@@ -148,13 +148,13 @@ flowchart LR
   score distribution.
 - Serving benchmark p50/p99, throughput at concurrency N, cold start, peak
   memory, wired into the regression gate
-  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)).
 
 ### 4.6 Compression option
 - Optional structured prune of spiking conv channels via
   [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) plus weight-only
-  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); drift from
-  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) recorded in the bundle.
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202)); drift from
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning_report.py#L8) recorded in the bundle.
 
 ### 4.7 Test-deploy matrix row
 - Test-deploy the compact conv spiking net on `reference`, `norse`, and

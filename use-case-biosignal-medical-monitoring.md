@@ -99,7 +99,7 @@ flowchart LR
   fatigue.
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34)).
 
 ### 3.4 Evaluation
 - Subject-independent sensitivity/specificity/AUROC; event-detection latency.
@@ -148,13 +148,13 @@ flowchart LR
   latency histogram, sensitivity/specificity proxy, alarm count, calibration
   drift — **no PHI**.
 - Serving benchmark p50/p99 + throughput, wired into the regression gate
-  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)).
 
 ### 4.6 Compression option
 - Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) to fit a wearable
   budget plus weight-only/activation quantization
   ([`activation_quant/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant/__init__.py#L1),
-  [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); any sensitivity drift is
+  [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202)); any sensitivity drift is
   recorded and a regression beyond tolerance **fails the release gate**.
 
 ### 4.7 Test-deploy matrix row

@@ -108,7 +108,7 @@ released W1/W2/W3 machinery and adds only the audio front end.
   variant is a binary head over `{wake, not-wake}` reusing the same trunk.
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34)).
 
 ### 3.4 Evaluation
 - Accuracy / macro-F1 / per-keyword recall; confusion matrix.
@@ -157,13 +157,13 @@ released W1/W2/W3 machinery and adds only the audio front end.
   wake-word score distribution, false-accept counter.
 - Serving benchmark: p50/p99, throughput at concurrency N, cold start, peak
   memory, wired into the regression gate
-  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)).
 
 ### 4.6 Compression option
 - Optional unstructured pruning to ~50% sparsity via
   [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) plus weight-only
-  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)); the
-  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) drift is recorded in the
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202)); the
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning_report.py#L8) drift is recorded in the
   bundle. Weight-only stays the default when the edge profile is not requested.
 
 ### 4.7 Test-deploy matrix row

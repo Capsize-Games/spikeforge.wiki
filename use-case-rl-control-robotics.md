@@ -98,7 +98,7 @@ per-step body through the stateful runtime.
   per-step simulator body, plus a policy-gradient/surrogate-gradient objective on
   [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1) primitives;
   checkpointing via
-  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75).
+  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34).
 - **Cross-sim export:** NIR envelope from
   [`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52) for
   cross-simulator checks; refusal stays typed (`UnsupportedStageError`).
@@ -148,13 +148,13 @@ per-step body through the stateful runtime.
   per-step latency histogram, return/episode metrics, spike sparsity, action
   saturation.
 - Serving benchmark p50/p99 + throughput, wired into the regression gate
-  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)).
 
 ### 4.6 Compression option
 - Pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) plus weight-only
-  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)) to shrink the
+  quantization ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202)) to shrink the
   controller; return drift from
-  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48) is recorded, and a
+  [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning_report.py#L8) is recorded, and a
   regression beyond tolerance refuses the artifact.
 
 ### 4.7 Test-deploy matrix row

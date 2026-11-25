@@ -90,15 +90,15 @@ flowchart LR
   Declared once as a [`TopologySpec`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/topology/spec.py#L1).
 - **Compression pipeline (the core deliverable):**
   - pruning via [`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1) with the
-    achieved-vs-target [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L48);
+    achieved-vs-target [`PruningReport`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning_report.py#L8);
   - weight-only **and** activation/membrane quantization via
     [`quantize_schemes.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize_schemes.py#L1) and
     [`activation_quant/`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/activation_quant/__init__.py#L1);
-  - export via [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103) and NIR
+  - export via [`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202) and NIR
     ([`serialization.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/nir_bridge/serialization.py#L52)).
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34)).
 
 ### 3.4 Evaluation
 - Accuracy/F1 retained vs the fp32 model; **drift** from
@@ -147,7 +147,7 @@ flowchart LR
   per-inference latency histogram, artifact size, spike density, op count,
   quantized-range coverage — plus the budget matrix readout.
 - Serving benchmark p50/p99 + throughput + peak memory, wired into the regression
-  gate ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)).
+  gate ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)).
 
 ### 4.6 Compression option
 - This use case **is** the compression path; the option is fully exercised

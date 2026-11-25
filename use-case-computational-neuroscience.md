@@ -103,7 +103,7 @@ reproducible snapshot rather than a serving endpoint, though the same
   circuit be replayed statefully. Where learning is in scope, reuse
   [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1) with surrogate
   gradients; checkpoint via
-  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75).
+  [`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34).
 
 ### 3.4 Evaluation
 - **Fidelity:** compare trajectories to a reference trace (analytical or

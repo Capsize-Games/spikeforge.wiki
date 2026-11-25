@@ -98,7 +98,7 @@ the latency harness is the new machinery.
   hysteresis) applied to the carried state.
 - **Reuse:** [`TrainingEngine`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/training_engine.py#L1),
   surrogate gradients, checkpointing
-  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L75)).
+  ([`checkpoint_mixin.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/training/checkpoint_mixin.py#L34)).
 
 ### 3.4 Evaluation
 - Task metric (accuracy / AUROC) above the floor; **latency distribution**
@@ -142,13 +142,13 @@ the latency harness is the new machinery.
   throughput, spike rate per step.
 - Serving benchmark: p50/p99 latency, throughput at concurrency N, cold start,
   peak memory — wired into the regression gate
-  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L123)); **the tail-latency gate
+  ([`compare.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/benchmark/compare.py#L75)); **the tail-latency gate
   is the whole point of this use case.**
 
 ### 4.6 Compression option
 - Optional pruning ([`pruning.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/compression/pruning.py#L1)) to shrink
   per-step cost, with weight-only quantization
-  ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L103)) for edge CPU. Drift is
+  ([`quantize.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge_targets/quantize.py#L202)) for edge CPU. Drift is
   recorded; the latency budget is re-checked after compression.
 
 ### 4.7 Test-deploy matrix row

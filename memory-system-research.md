@@ -27,7 +27,7 @@ then frozen (`net.requires_grad_(False)` in
 separate module,
 [`OneShotAssociativeMemory`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/one_shot_associative_memory.py#L18),
 is taught digit 9 from a **single** example: one outer-product Hebbian
-write ([`HebbianSynapse.write`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/hebbian_synapse.py#L38))
+write ([`HebbianSynapse.write`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/hebbian_synapse.py#L41))
 into a dedicated LIF neuron's incoming weights — no gradient, no
 optimizer step. Recall is ordinary `snn.Leaky` dynamics over that
 synapse's current.
@@ -97,11 +97,11 @@ The **unchanged** #22 module,
 [`OneShotAssociativeMemory`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/one_shot_associative_memory.py#L18).
 The open integration question is the input contract: #22 feeds it
 `fc_small`'s hidden-layer spikes
-([`hidden_trace`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/lockstep_runner.py#L15)); stage 3 here
+([`hidden_trace`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/lockstep_runner.py#L16)); stage 3 here
 needs the labeler's crop turned into a spike pattern of the same shape
 (`[T, H]`) before `teach()`/`step()` can be called unchanged. The
 simplest bridge — rate-code a fixed-size embedding of the crop through
-the existing [`SpikeEncoder`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L8) —
+the existing [`SpikeEncoder`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/encoding/spike_encoder.py#L9) —
 needs no new code, only a decision on which embedding to rate-code.
 
 ### 3.4 Open questions (unresolved, tracked here rather than guessed at)
@@ -134,10 +134,10 @@ taught; #24 asks whether a spiking embedder's *notion of similarity*
 transfers to characters it never saw any example of, in any class.
 That requires changing the training objective from a fixed N-way
 classifier to episodic metric learning
-([`prototypical_loss`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/prototypical.py#L26), Snell et
+([`prototypical_loss`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/prototypical.py#L25), Snell et
 al.'s Prototypical Networks, adapted to spiking readouts): `fc_small`'s
 final layer is repurposed as an embedding
-([`episodic_trainer.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/episodic_trainer.py#L17)),
+([`episodic_trainer.py`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/memory/episodic_trainer.py#L19)),
 trained so same-class rate-coded spike patterns land close together and
 different classes land apart, over randomly sampled N-way K-shot
 episodes
@@ -207,9 +207,9 @@ A fresh, abstract 3-entity task, not tied to #22/#24's vision datasets:
 a transitive dominance hierarchy
 ([`hierarchy_outcome`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/relation.py#L23)) reversed into the
 minimal non-transitive 3-cycle that flips only the top-vs-bottom edge
-([`cycle_outcome`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/relation.py#L29)). The falsification
+([`cycle_outcome`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/relation.py#L32)). The falsification
 candidate
-([`build_frozen_predictor`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/context_model.py#L35)) is
+([`build_frozen_predictor`](https://github.com/Capsize-Games/spikeforge/blob/main/spikeforge/rrt/context_model.py#L34)) is
 meta-trained once via backprop across many randomly permuted hierarchy
 sessions, then permanently frozen (`requires_grad_(False)`); its only
 test-time adaptation channel is
